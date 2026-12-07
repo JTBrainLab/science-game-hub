@@ -245,6 +245,6 @@ byId('shuffle').onclick=()=>refresh();byId('clear').onclick=clear;byId('restart'
 setupRound();
 setInterval(()=>{const secs=Math.floor((Date.now()-start)/1000);byId('timer').textContent=`เวลา ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`},1000);
 </script>
-<a href="../../index.html" class="__home_btn" aria-label="กลับคลังเกม">⌂ กลับคลังเกม</a>
+<a href="../index.html" class="__home_btn" aria-label="กลับคลังเกม">⌂ กลับคลังเกม</a>
 <style>.__home_btn{position:fixed;bottom:14px;left:14px;z-index:2147483640;background:rgba(12,20,40,.92);color:#fff!important;border:1px solid rgba(255,255,255,.35);padding:10px 15px;border-radius:999px;box-shadow:0 6px 18px #0005;font:bold 14px Tahoma, sans-serif;text-decoration:none!important;backdrop-filter:blur(6px)}.__home_btn:hover{background:#2c5282}</style>
 </body></html>
