@@ -88,6 +88,6 @@ function restart(){if(!confirm('เริ่มใหม่และล้าง
 $('roll').onclick=roll;$('continue').onclick=go;$('fight').onclick=startCountdown;$('retry').onclick=retry;$('returnMap').onclick=()=>{if(['win','lose'].includes(s.phase)){s.phase='ready';s.position=0;s.questionCell=null;s.result=null;s.battle=null;s.round+= (s.phase==='win'?0:0); render();}};$('restart').onclick=restart;$('equipNew').onclick=()=>claim(true);$('keepNew').onclick=()=>claim(false);
 if(s.phase==='combat'||s.phase==='countdown')s.phase='boss';render();
 </script>
-<a href="../../index.html" class="__home_btn" aria-label="กลับคลังเกม">⌂ กลับคลังเกม</a>
+<a href="../index.html" class="__home_btn">⌂ กลับคลังเกม</a>
 <style>.__home_btn{position:fixed;bottom:14px;left:14px;z-index:2147483640;background:rgba(12,20,40,.92);color:#fff!important;border:1px solid rgba(255,255,255,.35);padding:10px 15px;border-radius:999px;box-shadow:0 6px 18px #0005;font:bold 14px Tahoma, sans-serif;text-decoration:none!important;backdrop-filter:blur(6px)}.__home_btn:hover{background:#2c5282}</style>
 </body></html>
