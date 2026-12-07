@@ -1,531 +1,93 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ปาเป้าธาตุหมู่ A</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131a2d"><title>บันไดงูพิชิตมังกร — ฟิสิกส์อะตอม</title>
 <style>
-  :root{
-    --bg:#0f172a;
-    --panel:#111827;
-    --panel2:#1f2937;
-    --text:#e5eefc;
-    --muted:#b8c5df;
-    --accent:#f59e0b;
-    --good:#34d399;
-    --bad:#fb7185;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:"Noto Sans Thai", Tahoma, sans-serif;
-    background:linear-gradient(180deg,#0b1020,#111b32 50%,#0f172a);
-    color:var(--text);
-  }
-  .wrap{max-width:1400px;margin:0 auto;padding:18px}
-  .hero{
-    background:linear-gradient(135deg,#1e3a8a,#7c3aed);
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:22px;
-    padding:18px 20px;
-    box-shadow:0 18px 30px rgba(0,0,0,.25);
-  }
-  h1{margin:0 0 6px;font-size:clamp(28px,4vw,44px)}
-  .sub{color:#f8ecd0;line-height:1.6}
-  .layout{display:grid;grid-template-columns: minmax(320px,700px) minmax(280px,1fr);gap:18px;margin-top:18px;align-items:start}
-  .panel{background:rgba(17,24,39,.92);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px;box-shadow:0 12px 24px rgba(0,0,0,.22)}
-  .panel h2,.panel h3{margin-top:0}
-  .board-shell{position:relative;display:flex;justify-content:center;align-items:center;min-height:690px}
-  .pointer{
-    position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:10;
-    width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:0;border-bottom:36px solid #ffd166;
-    filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));
-  }
-  .pointer::after{
-    content:"🎯";position:absolute;left:-14px;top:-34px;font-size:28px;
-  }
-  #wheelBox{width:min(92vw,660px);aspect-ratio:1;border-radius:50%;position:relative;overflow:visible;cursor:pointer;touch-action:manipulation}
-  #wheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
-  .center-badge{
-    position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-    width:180px;height:180px;border-radius:50%;
-    background:radial-gradient(circle at 30% 30%,#fff6d7,#f59e0b 45%,#b45309 78%);
-    border:8px solid rgba(255,255,255,.9);color:#1f2937;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    box-shadow:0 10px 24px rgba(0,0,0,.35);font-weight:800;
-  }
-  .center-badge span{font-size:58px;line-height:1}
-  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  button,select,input[type=range]{font:inherit}
-  button{
-    border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;
-    color:#10203d;background:#e5eefc;transition:.15s transform,.15s opacity,.15s background;
-  }
-  button:hover{transform:translateY(-1px)}
-  button.primary{background:linear-gradient(180deg,#ffd166,#f59e0b);color:#2a1d00}
-  button.secondary{background:#c7d2fe;color:#1e1b4b}
-  button.ghost{background:#243244;color:#ecf3ff}
-  button.small{padding:8px 12px;border-radius:10px;font-weight:700}
-  .status-card{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px
-  }
-  .status{background:#0f1a2c;border:1px solid rgba(255,255,255,.08);padding:12px;border-radius:16px}
-  .status .big{font-size:clamp(26px,4vw,36px);font-weight:900;color:#ffd166}
-  .muted{color:var(--muted)}
-  .history{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
-  .chip{
-    border:none;background:#223047;color:#f8fbff;padding:10px 12px;border-radius:999px;cursor:pointer;
-    display:inline-flex;align-items:center;gap:8px;font-weight:700;
-  }
-  .chip b{background:rgba(255,255,255,.12);padding:3px 8px;border-radius:999px}
-  .lookup-row{display:flex;gap:10px;flex-wrap:wrap}
-  select{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0f1a2c;color:#e5eefc;min-width:240px}
-  .answer-card{
-    margin-top:14px;background:linear-gradient(180deg,#0f1a2c,#18263d);border:1px solid rgba(255,255,255,.08);
-    border-radius:18px;padding:16px
-  }
-  .symbol{
-    width:90px;height:90px;border-radius:18px;background:linear-gradient(135deg,#93c5fd,#fcd34d);color:#111827;
-    display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;box-shadow:inset 0 2px 10px rgba(255,255,255,.35)
-  }
-  .answer-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .grid-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-  .cell{background:#101a2b;border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.08)}
-  .cell strong{display:block;color:#ffd166;margin-bottom:4px}
-  .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#25344d;color:#d8e6ff;font-size:14px;margin-right:8px;margin-top:6px}
-  .note{font-size:14px;line-height:1.65;color:#d3def0}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .legend .tag{font-size:13px}
-  .footer-note{margin-top:10px;font-size:13px;color:#9eb3d8;line-height:1.6}
-  /* ลูกดอกเคลื่อนเข้ากระดาน จากนั้นค้างอยู่ตรงจุดที่ปัก */
-  .dart-layer{position:absolute;top:0;left:50%;width:92px;height:125px;transform:translateX(-50%);z-index:12;pointer-events:none;opacity:0}
-  .dart-layer svg{display:block;width:100%;height:100%;filter:drop-shadow(0 7px 5px rgba(0,0,0,.6))}
-  .dart-layer.flying{opacity:1;animation:dartFlight .78s cubic-bezier(.18,.66,.15,1) forwards}
-  .dart-layer.stuck{opacity:1;transform:translateX(-50%) rotate(-9deg)}
-  @keyframes dartFlight{
-    0%{opacity:0;transform:translate(calc(-50% + 320px),-280px) rotate(38deg) scale(1.5)}
-    30%{opacity:1}
-    88%{transform:translateX(-50%) translateY(-9px) rotate(-9deg) scale(1.12)}
-    100%{opacity:1;transform:translateX(-50%) rotate(-9deg) scale(1)}
-  }
-  .impact-ring{position:absolute;top:14%;left:50%;width:30px;height:30px;border:4px solid #fff5ae;border-radius:50%;z-index:11;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3)}
-  .impact-ring.burst{animation:impactBurst .62s ease-out forwards}
-  @keyframes impactBurst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(4)}}
-  .hit-label{position:absolute;top:20%;left:50%;transform:translateX(-50%);z-index:13;background:#fff0bd;color:#302108;border-radius:999px;padding:7px 15px;font-weight:900;box-shadow:0 5px 15px #0006;white-space:nowrap;pointer-events:none}
-  .hit-label[hidden]{display:none}
-  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-  .flash{animation:flash .55s ease}
-  @keyframes flash{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
-  @media (max-width: 1050px){
-    .layout{grid-template-columns:1fr}
-    .board-shell{min-height:620px}
-  }
-  @media (max-width: 700px){
-    .center-badge{width:130px;height:130px}.center-badge span{font-size:40px}
-    .board-shell{min-height:520px}
-    .status-card,.grid-info{grid-template-columns:1fr}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <section class="hero">
-    <div style="font-size:13px;letter-spacing:1px;font-weight:800;color:#fff3cc;">CHEMISTRY REVIEW GAME</div>
-    <h1>🎯 ปาเป้าธาตุหมู่ A</h1>
-    <div class="sub">เกมสุ่มธาตุสำหรับทบทวน <b>เลขอะตอม</b>, <b>การจัดเรียงอิเล็กตรอนแบบหลัก</b> และ <b>แบบย่อย</b><br>เหมาะสำหรับเรียกนักเรียนออกมาทำหน้าชั้นเรียนแบบสุ่มหลายรอบได้เรื่อย ๆ</div>
-  </section>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap');
+:root{font-family:'Prompt',system-ui,sans-serif;color:#f0f4ff;background:#0c1427}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#3a3266 0,transparent 36%),radial-gradient(circle at 95% 45%,#174d58 0,transparent 34%),#0c1427}h1,h2,h3{font-family:'Kanit',sans-serif;margin:0}button{font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible{outline:3px solid #ffd06d;outline-offset:2px}.wrap{max-width:1200px;margin:auto;padding:18px 14px 48px}.hero{padding:19px 25px;border-radius:22px;background:linear-gradient(116deg,#403070,#4c305f,#1c5465);border:1px solid #7d6f9d;box-shadow:0 20px 40px #0004}.eyebrow{font-size:12px;color:#ffe199;font-weight:700;letter-spacing:2px}.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.2}.hero p{margin:6px 0 0;color:#d7e1ff;font-size:13px}.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.9fr);align-items:start;gap:17px;margin-top:17px}.panel{background:#182440;border:1px solid #344c78;border-radius:18px;padding:16px;box-shadow:0 10px 27px #01071844}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{background:#2b3c63;border:1px solid #536b91;border-radius:30px;padding:6px 11px;font-size:12px}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.cell{position:relative;aspect-ratio:1/1;min-width:0;background:#243452;border:1px solid #3d557a;border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.cell:nth-child(4n+1){background:#2b3559}.cell.ladder{background:#203f47;border-color:#4c9288}.cell.snake{background:#49304e;border-color:#a15c9b}.cell.finish{background:#654222;border:1px solid #f1b75e}.num{font-weight:800;font-size:clamp(10px,1.3vw,15px);color:#c4d3f3}.cicon{font-size:clamp(13px,2vw,25px);align-self:center;line-height:1}.cell .small{font-size:clamp(7px,.8vw,10px);color:#d0d7eb;text-align:center}.token{position:absolute;top:5px;right:5px;background:#ffe08d;border-radius:50%;border:2px solid white;width:clamp(16px,2.5vw,31px);height:clamp(16px,2.5vw,31px);display:grid;place-items:center;color:#172339;font-size:clamp(10px,1.4vw,17px);box-shadow:0 0 18px #ffe68a}.explain{margin-top:11px;font-size:12px;color:#c7d4eb;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#243654;border-radius:13px;padding:11px;text-align:center;border:1px solid #465b80}.stat strong{display:block;font-family:'Kanit';font-size:24px;color:#ffdb91}.stat small{font-size:11px;color:#bbc9e3}.button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;color:#fff;background:#7954d7}.button.primary{background:linear-gradient(110deg,#8e59e6,#d05ab6)}.button.gold{background:linear-gradient(110deg,#ba7728,#d3a136);color:#192036}.button.alt{background:#35466a;border:1px solid #6379a1}.button.wide{width:100%}.dicebox{background:#202e4d;border-radius:15px;padding:14px;margin-bottom:12px;text-align:center}.die{font-size:52px;line-height:1.2;margin:4px}.caption{font-size:12px;color:#cbd5ed}.question{background:#111c35;border:1px solid #4f6290;border-radius:16px;padding:14px;margin:13px 0}.question h3{font-size:19px;line-height:1.45;margin:8px 0 12px}.answers{display:grid;gap:8px}.answer{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px;color:#eef1ff;background:#2b3d61;border:1px solid #6074a2;border-radius:10px;font-size:13px;line-height:1.45}.answer:not(:disabled):hover{border-color:#ffd27a;background:#3c517a}.answer.correct{background:#155846;border-color:#5fe0ab}.answer.wrong{background:#643b4e;border-color:#ff899d}.letter{display:grid;place-items:center;border-radius:8px;background:#192c4e;min-width:27px;height:27px;font-weight:700}.feedback{border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7;background:#263f64}.feedback.good{background:#185442}.feedback.bad{background:#633b4b}.inventory{margin-top:13px;display:grid;gap:6px}.item{display:flex;justify-content:space-between;align-items:center;gap:7px;background:#253451;border:1px solid #45638d;border-radius:10px;padding:9px;font-size:12px}.item strong{color:#ffda93}.sub{font-size:11px;color:#bfcee8}.history{max-height:120px;overflow:auto;color:#becde4;font-size:12px;line-height:1.8}.win{background:#59401d;color:#ffe09f;border:1px solid #e9ad54;border-radius:13px;padding:16px;text-align:center;font-family:'Kanit';font-size:22px}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:1}.footer{font-size:11px;color:#aec0dc;margin-top:12px}.logo{font-size:23px}.flash{animation:appear .25s ease-out}@keyframes appear{from{transform:translateY(5px);opacity:.6}to{opacity:1;transform:none}}@media(max-width:780px){.main{grid-template-columns:1fr}.board{gap:3px}.cell{border-radius:6px;padding:3px}.cell .small{display:none}.cell .cicon{font-size:16px}.cell .num{font-size:10px}.token{top:2px;right:2px;width:19px;height:19px;font-size:12px}.hero{padding:17px}}
 
-  <div class="layout">
-    <section class="panel">
-      <h2 style="margin-bottom:8px;">🌀 กระดานปาเป้า</h2>
-      <div class="muted">วิธีเล่น: กด <b>ปาเป้า!</b> เพื่อส่งลูกดอกไปปักบนวงล้อที่กำลังหมุน แล้ววงล้อจะหยุดที่ธาตุที่โดน กด <b>หมุนรอบใหม่</b> เพื่อเล่นต่อ</div>
-      <div class="board-shell">
-        <div class="pointer" aria-hidden="true"></div>
-        <div id="wheelBox" title="แตะที่วงล้อเพื่อปาเป้า">
-          <svg id="wheelSvg" viewBox="0 0 700 700"></svg>
-          <div class="impact-ring" id="impactRing" aria-hidden="true"></div>
-          <div class="dart-layer" id="dartLayer" aria-hidden="true">
-            <svg viewBox="0 0 92 125" xmlns="http://www.w3.org/2000/svg">
-              <path d="M46 111 L39 83 L53 83 Z" fill="#dfe8f2" stroke="#17233a" stroke-width="2"/>
-              <rect x="41" y="33" width="10" height="58" rx="5" fill="#f6c34e" stroke="#34291c" stroke-width="2"/>
-              <path d="M46 34 L27 10 L38 15 L46 23 L54 15 L65 10 Z" fill="#f43f5e" stroke="#82203b" stroke-width="2"/>
-              <path d="M46 34 L20 28 L29 21 L46 25 Z" fill="#fb7185" stroke="#82203b" stroke-width="2"/>
-              <path d="M46 34 L72 28 L63 21 L46 25 Z" fill="#fb7185" stroke="#82203b" stroke-width="2"/>
-              <circle cx="46" cy="73" r="4" fill="#fff1b1"/>
-            </svg>
-          </div>
-          <div id="hitLabel" class="hit-label" hidden>โดนธาตุ!</div>
-          <div class="center-badge">
-            <span>🧪</span>
-            <div>หมู่ A</div>
-            <div style="font-size:14px">Main Group</div>
-          </div>
-        </div>
-      </div>
+.equipped{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.slot{padding:8px 4px;background:#202e4f;border:1px solid #627395;border-radius:12px;text-align:center;min-width:0}.slot .art{font-size:32px;display:block;filter:drop-shadow(0 2px 7px #ffe3a055)}.slot .slabel{display:block;font-size:10px;color:#aebfdb}.slot strong{font-size:10px;display:block;word-break:break-word;color:#ffe2ae}.item{justify-content:flex-start}.item .art{font-size:28px;min-width:35px;text-align:center}.item .iteminfo{flex:1;min-width:0}.item .iteminfo strong{display:block}.item .iteminfo small{display:block;color:#c8d7ea}.item button{font-size:10px;padding:6px;border:1px solid #9a83b5;border-radius:7px;background:#403c69;color:white}.modal{position:fixed;z-index:10;inset:0;background:#050a18e8;display:flex;align-items:center;justify-content:center;padding:16px}.modal-card{text-align:center;width:min(420px,100%);background:radial-gradient(circle at 50% 0,#4c448e,#1b294c 70%);border:2px solid #f7cd76;border-radius:24px;padding:22px;box-shadow:0 20px 90px #0009}.bigitem{font-size:88px;background:#1a2449;border-radius:20px;margin:12px 0;padding:12px;filter:drop-shadow(0 0 15px #ffcb6450)}.modal h2{color:#ffe5a6}.modal p{margin:12px 0 20px}.battle{margin:12px 0;border-radius:16px;padding:12px;background:linear-gradient(180deg,#3e345e,#252946 63%,#365054);border:1px solid #857db0}.battle-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12px}.battle-head b{display:block}.hpbar{width:100%;height:12px;background:#161e31;border:1px solid #7280a6;border-radius:30px;overflow:hidden}.hpbar i{display:block;background:linear-gradient(90deg,#49c59e,#a5f3b8);height:100%;width:100%;transition:width .5s}.dragonbar i{background:linear-gradient(90deg,#e75566,#ffa665)}.arena{height:145px;display:flex;align-items:center;justify-content:space-around;overflow:hidden}.sprite{position:relative;font-size:74px;filter:drop-shadow(0 10px 8px #0005)}.hero-sprite{transform-origin:bottom}.dragon-sprite{transform-origin:bottom;animation:dragonFloat 2s infinite alternate}.clash{font-size:28px;color:#ffe0a0}.damage{position:absolute;top:-10px;left:5px;font-size:25px;color:#ffe49b;font-weight:800;text-shadow:1px 2px #6d283a;opacity:0}.attack-hero{animation:heroSlash .7s ease-in-out}.attack-dragon{animation:dragonStrike .7s ease-in-out}.hit .damage{animation:damagePop .7s ease-out}.combattext{min-height:44px;padding:8px;border-radius:9px;background:#17223c;text-align:center;font-size:12px;line-height:1.6}.win{font-size:18px}@keyframes dragonFloat{to{transform:translateY(-7px) rotate(2deg)}}@keyframes heroSlash{50%{transform:translateX(70px) rotate(-18deg)}}@keyframes dragonStrike{50%{transform:translateX(-65px) scale(1.15)}}@keyframes damagePop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-35px)}}@media(prefers-reduced-motion:reduce){.sprite,.damage{animation:none!important}}
 
-      <div class="btns">
-        <button id="throwBtn" class="primary">🎯 ปาเป้า!</button>
-        <button id="pauseBtn" class="secondary">⏸️ พักวงล้อ</button>
-        <button id="clearBtn" class="ghost">🧹 ล้างประวัติ</button>
-      </div>
+#bossPane{position:fixed;inset:0;z-index:20;padding:18px;background:radial-gradient(circle at 50% 15%,#6b3f78 0,#1b1d38 42%,#0a0f1f 100%);overflow:auto}
+#bossPane.hidden{display:none!important}
+#bossPane .boss-wrap{max-width:1100px;margin:0 auto}
+#bossPane .boss-top{text-align:center;margin-bottom:14px}
+#bossPane .boss-top .eyebrow{letter-spacing:3px;color:#ffd786}
+#bossPane .boss-top h2{font-size:clamp(34px,5vw,66px);line-height:1.05;margin-top:6px;text-shadow:0 6px 25px #0006}
+#bossPane .boss-top p{margin:8px 0 0;color:#dbe3ff}
+#bossPane .battle{padding:18px;border-radius:26px;border:1px solid #8c8fcf;background:linear-gradient(180deg,#53437f,#23263f 60%,#2e3d3c);box-shadow:0 25px 70px #0008}
+#bossPane .battle-head{font-size:14px}
+#bossPane .arena{height:280px;position:relative;background:linear-gradient(180deg,#1c2244 0,#24386a 58%,#4f5d35 58%,#3c4929 100%);border-radius:20px;margin:14px 0 10px;border:1px solid #7c92ce}
+#bossPane .sprite{font-size:150px}
+#bossPane .hero-sprite{animation:heroIdle 1.4s ease-in-out infinite alternate}
+#bossPane .dragon-sprite{animation:dragonFloat 1.8s ease-in-out infinite alternate}
+#bossPane .clash{font-size:46px}
+#bossPane .combattext{min-height:60px;font-size:14px;display:flex;align-items:center;justify-content:center}
+#bossPane .damage{font-size:42px;top:-15px}
+#countdownOverlay{position:absolute;inset:0;background:#050917c7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border-radius:20px}
+#countdownNumber{font-family:"Kanit",sans-serif;font-size:clamp(90px,18vw,200px);line-height:1;color:#fff6bf;text-shadow:0 0 30px #ffd36e,0 0 60px #ff9d4d}
+#countdownText{font-size:18px;color:#fff}
+#bossActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}#bossActions>*{flex:1}
+#fight{font-size:18px;padding:15px 18px}
+#retry{font-size:16px;padding:14px 18px}
+#returnMap{font-size:15px;padding:14px 18px}
+.boss-result{margin-top:14px;padding:14px;border-radius:16px;text-align:center;font-family:"Kanit",sans-serif;font-size:22px}
+.boss-result.win{background:#3e5e25;border:1px solid #b4ec6e;color:#f4ffd6}
+.boss-result.lose{background:#60283e;border:1px solid #ff93b1;color:#ffe4ee}
+@keyframes heroIdle{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 
-      <div class="status-card">
-        <div class="status">
-          <div class="muted">ธาตุที่สุ่มได้ล่าสุด</div>
-          <div id="latestSymbol" class="big">—</div>
-          <div id="latestName">ยังไม่ได้สุ่ม</div>
-        </div>
-        <div class="status">
-          <div class="muted">จำนวนครั้งที่สุ่ม</div>
-          <div id="drawCount" class="big">0</div>
-          <div>สุ่มซ้ำได้ไม่จำกัด</div>
-        </div>
-      </div>
-
-      <div style="margin-top:14px" class="status">
-        <div class="muted" style="margin-bottom:8px;">ประวัติธาตุที่สุ่มได้ (คลิกที่ชิปเพื่อเปิดเฉลยธาตุนั้น)</div>
-        <div id="historyBox" class="history"></div>
-      </div>
-
-      <div class="footer-note">
-        สีของช่องบนวงล้อแยกตามหมู่: 1A, 2A, 3A, 4A, 5A, 6A, 7A และ 8A<br>
-        ธาตุที่ใช้ในเกมนี้เป็น <b>ธาตุหมู่ A ที่พบและเรียนกันบ่อย</b> ครบตั้งแต่ H ถึง Rn
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>📘 คลังเฉลยธาตุ</h2>
-      <div class="muted">เลือกธาตุจากช่องด้านล่างเพื่อดูเฉลยได้ทุกเมื่อ ไม่จำเป็นต้องสุ่มใหม่ทุกครั้ง</div>
-      <div class="lookup-row" style="margin-top:12px;">
-        <select id="elementSelect"></select>
-        <button id="showBtn" class="primary">เปิดเฉลย</button>
-      </div>
-      <div class="legend">
-        <span class="tag">เฉลยแสดง: เลขอะตอม</span>
-        <span class="tag">แบบหลัก</span>
-        <span class="tag">แบบย่อย</span>
-        <span class="tag">อิเล็กตรอนเวเลนซ์</span>
-      </div>
-
-      <div class="answer-card" id="answerCard">
-        <div class="answer-top">
-          <div class="symbol" id="cardSymbol">Na</div>
-          <div>
-            <div style="font-size:13px;color:#c8d5ef;font-weight:800;">ELEMENT CARD</div>
-            <div id="cardName" style="font-size:28px;font-weight:900;">โซเดียม</div>
-            <div id="cardMeta" class="muted">Sodium • หมู่ 1A • คาบ 3</div>
-            <div id="cardTags"></div>
-          </div>
-        </div>
-        <div class="grid-info">
-          <div class="cell"><strong>เลขอะตอม (Z)</strong><span id="cardZ"></span></div>
-          <div class="cell"><strong>การจัดเรียงอิเล็กตรอนแบบหลัก</strong><span id="cardShell"></span></div>
-          <div class="cell"><strong>การจัดเรียงอิเล็กตรอนแบบย่อย</strong><span id="cardSubshell"></span></div>
-          <div class="cell"><strong>อิเล็กตรอนเวเลนซ์</strong><span id="cardValence"></span></div>
-        </div>
-        <div class="note" id="cardNote" style="margin-top:12px;"></div>
-      </div>
-
-      <div style="margin-top:16px" class="status">
-        <h3 style="margin:0 0 8px;">💡 ใช้เกมนี้ยังไงดี</h3>
-        <ol class="note" style="padding-left:18px; margin:0;">
-          <li>ครูกดปาเป้าสุ่มธาตุ</li>
-          <li>ให้นักเรียนออกมาเขียน <b>เลขอะตอม</b>, <b>การจัดเรียงอิเล็กตรอนแบบหลัก</b> และ <b>แบบย่อย</b></li>
-          <li>ถ้าจะช่วยนักเรียนหลายคนในข้อเดียวกัน สามารถเปิดเฉลยธาตุเดียวกันซ้ำได้จากคลังเฉลย</li>
-          <li>ถ้าจะให้ออกมาหลายคนติดกัน ก็กดสุ่มหลายรอบได้เลย</li>
-        </ol>
-      </div>
-    </section>
-  </div>
-</div>
-
+</style></head><body><main class="wrap"><header class="hero"><div class="eyebrow">⚛️ ATOMIC PHYSICS ADVENTURE • ม.6</div><h1>🎲 บันไดงูพิชิตมังกร</h1><p>ทอยลูกเต๋า • เลือกอาวุธ เกราะ และเวทมนตร์ • สู้มังกรแบบ RPG ที่ช่อง 40!</p></header>
+<div class="main"><section class="panel"><div class="bar"><h2>🗺️ แผนที่การเดินทาง</h2><span class="tag" id="positionBadge">ช่อง 0 / 40</span></div><div id="board" class="board" aria-label="ตารางบันไดงูสี่สิบช่อง"></div><p class="explain">🪜 บันได: ช่อง 5 → 11, 16 → 24, 28 → 34 &nbsp; 🐍 งู: ช่อง 19 → 13, 31 → 26, 38 → 33<br>เมื่อเดินไปถึงช่องใหม่จะมีคำถามประจำช่องนั้น • ช่อง 40 เป็นด่านคำถามก่อนสู้มังกร</p></section>
+<aside class="panel"><div class="stats"><div class="stat"><strong id="round">1</strong><small>รอบการผจญภัย</small></div><div class="stat"><strong id="position">0</strong><small>ช่องที่ยืน</small></div><div class="stat"><strong id="power">0</strong><small>พลังไอเทมรวม</small></div></div>
+<div class="dicebox"><div class="caption" id="status">พร้อมออกเดินทางแล้ว!</div><div class="die" id="dice">🎲</div><button id="roll" class="button primary wide">🎲 ทอยลูกเต๋า</button></div>
+<div class="question hidden flash" id="questionPane"><div class="tag" id="qnum">ภารกิจช่อง 1</div><h3 id="qtext"></h3><div id="answers" class="answers"></div></div><div id="feedback" class="feedback hidden"></div><button id="continue" class="button wide hidden">เดินทางต่อ →</button>
+<div id="bossPane" class="hidden"><div class="boss-wrap"><div class="boss-top"><div class="eyebrow">BOSS STAGE • QUANTUM DRAGON</div><h2>🐉 ด่านมังกรควอนตัม</h2><p>เข้าสู่สนามประลอง! ตรวจอุปกรณ์ของคุณ แล้วเผชิญหน้ากับมังกรตัวใหญ่ให้สำเร็จ</p></div><div id="battle" class="battle"><div class="battle-head"><div>🧙 นักผจญภัย<br><b id="playerHP">100/100</b><div class="hpbar"><i id="playerBar"></i></div></div><div>🐉 มังกรควอนตัม<br><b id="dragonHP">100/100</b><div class="hpbar dragonbar"><i id="dragonBar"></i></div></div></div><div class="arena"><div id="heroSprite" class="sprite hero-sprite">🧙‍♂️<span class="damage">-0</span></div><div class="clash">⚔️</div><div id="dragonSprite" class="sprite dragon-sprite">🐲<span class="damage">-0</span></div><div id="countdownOverlay" class="hidden"><div id="countdownNumber">3</div><div id="countdownText">เตรียมตัวสู้มังกร!</div></div></div><div class="combattext" id="combatLog">เตรียมตัวต่อสู้!</div><div id="bossResult" class="boss-result hidden"></div></div><div id="bossActions"><button id="fight" class="button gold">⚔️ เริ่มต่อสู้กับมังกร!</button><button id="retry" class="button hidden">🔁 ออกผจญภัยรอบใหม่ (เก็บอุปกรณ์เดิม)</button><button id="returnMap" class="button alt hidden">🗺️ กลับไปที่แผนที่</button></div></div></div>
+<h3 style="margin-top:18px">🎒 คลังอุปกรณ์และเวทมนตร์</h3><p class="sub">ตอบถูกสุ่มของระดับสูง • ตอบผิดได้ของธรรมดาและอุปกรณ์ที่สวมอยู่ 1 ชิ้นอาจถูกลดระดับ • เปลี่ยนหรือเก็บของใหม่ได้ตามใจ</p><div class="equipped" id="equipped"></div><div class="inventory" id="inventory"><div class="item">ยังไม่มีไอเทม</div></div>
+<h3 style="margin:18px 0 7px">📜 บันทึกการเดินทาง</h3><div class="history" id="history">เริ่มการเดินทางได้เลย</div><div class="actions" style="margin-top:15px"><button class="button alt" id="restart">↺ เริ่มใหม่ทั้งหมด</button></div><p class="footer">เก็บความคืบหน้าไว้ในเบราว์เซอร์ • เล่นได้บนมือถือ/คอมพิวเตอร์ • ใช้ไฟล์ HTML เดียว เหมาะกับ Ship</p></aside></div></main>
+<div id="lootModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lootTitle"><div class="modal-card"><div class="eyebrow">✨ LOOT REWARD</div><h2 id="lootTitle">พบไอเทมใหม่!</h2><div class="bigitem" id="lootArt">🗡️</div><h3 id="lootName"></h3><p id="lootDesc" class="caption"></p><div class="actions"><button class="button gold" id="equipNew">⚔️ สวมใส่ทันที</button><button class="button alt" id="keepNew">🎒 เก็บเข้ากระเป๋า</button></div></div></div>
 <script>
-const elements = [
-  {Z:1,symbol:'H',name:'ไฮโดรเจน',en:'Hydrogen',group:'1A',period:1},
-  {Z:2,symbol:'He',name:'ฮีเลียม',en:'Helium',group:'8A',period:1},
-  {Z:3,symbol:'Li',name:'ลิเทียม',en:'Lithium',group:'1A',period:2},
-  {Z:4,symbol:'Be',name:'เบริลเลียม',en:'Beryllium',group:'2A',period:2},
-  {Z:5,symbol:'B',name:'โบรอน',en:'Boron',group:'3A',period:2},
-  {Z:6,symbol:'C',name:'คาร์บอน',en:'Carbon',group:'4A',period:2},
-  {Z:7,symbol:'N',name:'ไนโตรเจน',en:'Nitrogen',group:'5A',period:2},
-  {Z:8,symbol:'O',name:'ออกซิเจน',en:'Oxygen',group:'6A',period:2},
-  {Z:9,symbol:'F',name:'ฟลูออรีน',en:'Fluorine',group:'7A',period:2},
-  {Z:10,symbol:'Ne',name:'นีออน',en:'Neon',group:'8A',period:2},
-  {Z:11,symbol:'Na',name:'โซเดียม',en:'Sodium',group:'1A',period:3},
-  {Z:12,symbol:'Mg',name:'แมกนีเซียม',en:'Magnesium',group:'2A',period:3},
-  {Z:13,symbol:'Al',name:'อะลูมิเนียม',en:'Aluminium',group:'3A',period:3},
-  {Z:14,symbol:'Si',name:'ซิลิกอน',en:'Silicon',group:'4A',period:3},
-  {Z:15,symbol:'P',name:'ฟอสฟอรัส',en:'Phosphorus',group:'5A',period:3},
-  {Z:16,symbol:'S',name:'กำมะถัน',en:'Sulfur',group:'6A',period:3},
-  {Z:17,symbol:'Cl',name:'คลอรีน',en:'Chlorine',group:'7A',period:3},
-  {Z:18,symbol:'Ar',name:'อาร์กอน',en:'Argon',group:'8A',period:3},
-  {Z:19,symbol:'K',name:'โพแทสเซียม',en:'Potassium',group:'1A',period:4},
-  {Z:20,symbol:'Ca',name:'แคลเซียม',en:'Calcium',group:'2A',period:4},
-  {Z:31,symbol:'Ga',name:'แกลเลียม',en:'Gallium',group:'3A',period:4},
-  {Z:32,symbol:'Ge',name:'เจอร์เมเนียม',en:'Germanium',group:'4A',period:4},
-  {Z:33,symbol:'As',name:'สารหนู',en:'Arsenic',group:'5A',period:4},
-  {Z:34,symbol:'Se',name:'ซีลีเนียม',en:'Selenium',group:'6A',period:4},
-  {Z:35,symbol:'Br',name:'โบรมีน',en:'Bromine',group:'7A',period:4},
-  {Z:36,symbol:'Kr',name:'คริปทอน',en:'Krypton',group:'8A',period:4},
-  {Z:37,symbol:'Rb',name:'รูบิเดียม',en:'Rubidium',group:'1A',period:5},
-  {Z:38,symbol:'Sr',name:'สตรอนเชียม',en:'Strontium',group:'2A',period:5},
-  {Z:49,symbol:'In',name:'อินเดียม',en:'Indium',group:'3A',period:5},
-  {Z:50,symbol:'Sn',name:'ดีบุก',en:'Tin',group:'4A',period:5},
-  {Z:51,symbol:'Sb',name:'พลวง',en:'Antimony',group:'5A',period:5},
-  {Z:52,symbol:'Te',name:'เทลลูเรียม',en:'Tellurium',group:'6A',period:5},
-  {Z:53,symbol:'I',name:'ไอโอดีน',en:'Iodine',group:'7A',period:5},
-  {Z:54,symbol:'Xe',name:'ซีนอน',en:'Xenon',group:'8A',period:5},
-  {Z:55,symbol:'Cs',name:'ซีเซียม',en:'Cesium',group:'1A',period:6},
-  {Z:56,symbol:'Ba',name:'แบเรียม',en:'Barium',group:'2A',period:6},
-  {Z:81,symbol:'Tl',name:'แทลเลียม',en:'Thallium',group:'3A',period:6},
-  {Z:82,symbol:'Pb',name:'ตะกั่ว',en:'Lead',group:'4A',period:6},
-  {Z:83,symbol:'Bi',name:'บิสมัท',en:'Bismuth',group:'5A',period:6},
-  {Z:84,symbol:'Po',name:'พอโลเนียม',en:'Polonium',group:'6A',period:6},
-  {Z:85,symbol:'At',name:'แอสทาทีน',en:'Astatine',group:'7A',period:6},
-  {Z:86,symbol:'Rn',name:'เรดอน',en:'Radon',group:'8A',period:6},
-  {Z:87,symbol:'Fr',name:'แฟรนเซียม',en:'Francium',group:'1A',period:7},
-  {Z:88,symbol:'Ra',name:'เรเดียม',en:'Radium',group:'2A',period:7}
-];
-
-const groupColor = {
-  '1A':['#f97316','#7c2d12'],
-  '2A':['#facc15','#713f12'],
-  '3A':['#2dd4bf','#134e4a'],
-  '4A':['#38bdf8','#0c4a6e'],
-  '5A':['#818cf8','#312e81'],
-  '6A':['#c084fc','#581c87'],
-  '7A':['#fb7185','#881337'],
-  '8A':['#94a3b8','#334155']
+const QUESTIONS = [["แบบจำลองอะตอมของดอลตันเปรียบอะตอมกับสิ่งใด?", ["ทรงกลมตัน", "ระบบสุริยะ", "กลุ่มหมอก", "พุดดิ้งลูกเกด"], 0, "ดอลตันเสนอภาพอะตอมเป็นทรงกลมตัน"], ["ใครค้นพบอิเล็กตรอนจากการศึกษารังสีแคโทด?", ["รัทเทอร์ฟอร์ด", "เจ.เจ. ทอมสัน", "โบร์", "พลังค์"], 1, "ทอมสันศึกษารังสีแคโทดและระบุอนุภาคอิเล็กตรอน"], ["แบบจำลองอะตอมของทอมสันมีลักษณะใด?", ["นิวเคลียสกับวงโคจร", "กลุ่มหมอกอิเล็กตรอน", "อิเล็กตรอนฝังในทรงกลมประจุบวก", "อะตอมเป็นทรงกลมตัน"], 2, "แบบจำลองพุดดิ้งลูกเกดมีอิเล็กตรอนฝังในเนื้อประจุบวก"], ["การทดลองหยดน้ำมันของมิลลิแกนใช้หาค่าใด?", ["มวลโปรตอน", "ความเร็วแสง", "รัศมีอะตอม", "ค่าประจุพื้นฐานของอิเล็กตรอน"], 3, "การทดลองนี้วัดขนาดประจุไฟฟ้าพื้นฐาน"], ["รัทเทอร์ฟอร์ดใช้อนุภาคชนิดใดยิงแผ่นทองคำบาง?", ["อนุภาคแอลฟา", "นิวตรอน", "โฟตอน", "อิเล็กตรอน"], 0, "อนุภาคแอลฟาใช้ในการทดลองกระเจิงผ่านแผ่นทองคำ"], ["ผลการทดลองแผ่นทองคำแสดงว่าอะตอมมีส่วนใดที่เล็กและหนาแน่น?", ["เปลือกอะตอม", "นิวเคลียส", "วงโคจร", "ระดับพลังงาน"], 1, "การกระเจิงมุมกว้างบ่งชี้นิวเคลียสขนาดเล็ก หนาแน่น"], ["นักวิทยาศาสตร์คนใดเสนอระดับพลังงานอิเล็กตรอนที่ไม่ต่อเนื่องในอะตอมไฮโดรเจน?", ["ดอลตัน", "นิวตัน", "นีลส์ โบร์", "ทอมสัน"], 2, "โบร์เสนอวงโคจรสถานะคงตัวที่มีพลังงานเฉพาะ"], ["พลังงานโฟตอนสัมพันธ์กับความถี่อย่างไร?", ["E = h/f", "E = hf²", "E = f/h", "E = hf"], 3, "สมการของพลังค์คือ E = hf"], ["ค่าคงตัว h ในสมการ E = hf เรียกว่าอะไร?", ["ค่าคงตัวของพลังค์", "ค่าคงตัวแก๊ส", "ค่าคงตัวคูลอมบ์", "ค่าคงตัวริดเบิร์ก"], 0, "h คือค่าคงตัวของพลังค์"], ["เมื่อความถี่ของโฟตอนเพิ่ม 2 เท่า พลังงานของโฟตอนจะเป็นอย่างไร?", ["ลดครึ่งหนึ่ง", "เพิ่มเป็น 2 เท่า", "เท่าเดิม", "เพิ่มเป็น 4 เท่า"], 1, "เพราะ E = hf พลังงานจึงแปรผันตรงกับความถี่"], ["วัตถุดำในทางฟิสิกส์มีสมบัติสำคัญอย่างไร?", ["สะท้อนแสงทั้งหมด", "โปร่งใสทุกช่วงคลื่น", "ดูดกลืนรังสีที่ตกกระทบได้ทั้งหมดในอุดมคติ", "ไม่มีการแผ่รังสี"], 2, "วัตถุดำอุดมคติดูดกลืนรังสีตกกระทบทั้งหมด"], ["เมื่อวัตถุดำมีอุณหภูมิสูงขึ้น ความยาวคลื่นที่แผ่รังสีเข้มที่สุดเปลี่ยนอย่างไร?", ["เพิ่มขึ้น", "ไม่เปลี่ยน", "เป็นศูนย์", "ลดลง"], 3, "กฎการกระจัดของวีน: λmax T = ค่าคงตัว"], ["สมมติฐานของพลังค์ช่วยอธิบายปัญหาใด?", ["หายนะอัลตราไวโอเลต", "การหักเหของเสียง", "แรงลอยตัว", "แรงเสียดทาน"], 0, "การควอนไทซ์พลังงานแก้ข้อขัดแย้งของการแผ่รังสีวัตถุดำแบบคลาสสิก"], ["ระดับพลังงานสถานะพื้นของอะตอมไฮโดรเจนตามแบบจำลองโบร์มีค่าเท่าใด?", ["0 eV", "−13.6 eV", "+13.6 eV", "−3.4 eV"], 1, "สถานะพื้น n = 1 มีพลังงาน −13.6 eV"], ["เมื่ออิเล็กตรอนในอะตอมไฮโดรเจนเปลี่ยนจาก n = 3 ลง n = 2 จะเกิดอะไรขึ้น?", ["ดูดกลืนโฟตอน", "อะตอมหยุดนิ่ง", "ปล่อยโฟตอน", "โปรตอนหลุด"], 2, "การเปลี่ยนลงระดับพลังงานต่ำกว่าปล่อยโฟตอน"], ["เมื่ออิเล็กตรอนดูดกลืนโฟตอนที่พลังงานพอดีกับผลต่างระดับพลังงาน จะเกิดอะไรขึ้น?", ["พลังงานลดลง", "โฟตอนเปลี่ยนเป็นโปรตอน", "นิวเคลียสสลาย", "อิเล็กตรอนขึ้นระดับพลังงานสูงกว่า"], 3, "โฟตอนที่มีพลังงานตรงผลต่างระดับทำให้อิเล็กตรอนถูกกระตุ้น"], ["อนุกรมไลแมนของไฮโดรเจนมีระดับปลายทาง n_f เท่าใด?", ["1", "2", "3", "4"], 0, "อนุกรมไลแมนสิ้นสุดที่ n_f = 1"], ["อนุกรมบัลเมอร์มีระดับปลายทาง n_f เท่าใด?", ["1", "2", "3", "5"], 1, "อนุกรมบัลเมอร์สิ้นสุดที่ n_f = 2"], ["อนุกรมพาเชนมีระดับปลายทาง n_f เท่าใด?", ["2", "4", "3", "1"], 2, "อนุกรมพาเชนสิ้นสุดที่ n_f = 3"], ["รังสีในอนุกรมไลแมนอยู่ในย่านใด?", ["อินฟราเรด", "ไมโครเวฟ", "แสงสีแดง", "อัลตราไวโอเลต"], 3, "อนุกรมไลแมนอยู่ในช่วงอัลตราไวโอเลต"], ["เส้นสเปกตรัมที่มองเห็นได้ของไฮโดรเจนส่วนใหญ่อยู่ในอนุกรมใด?", ["บัลเมอร์", "ไลแมน", "พาเชน", "ฟุนด์"], 0, "เส้นที่มองเห็นได้ของไฮโดรเจนอยู่ในอนุกรมบัลเมอร์ โดยขีดจำกัดอยู่ใกล้ UV"], ["อนุกรมแบรกเกตต์มีค่า n_f เท่าใด?", ["3", "4", "5", "2"], 1, "อนุกรมแบรกเกตต์มี n_f = 4"], ["อนุกรมฟุนด์มีค่า n_f เท่าใด?", ["4", "3", "5", "1"], 2, "อนุกรมฟุนด์มี n_f = 5"], ["ปรากฏการณ์โฟโตอิเล็กทริกคืออะไร?", ["การหักเหของแสง", "การแผ่เสียง", "การเปลี่ยนสีของโลหะ", "การปลดปล่อยอิเล็กตรอนจากผิววัสดุเมื่อรับแสงที่เหมาะสม"], 3, "โฟโตอิเล็กทริกคือการปลดปล่อยอิเล็กตรอนจากผิววัสดุด้วยแสง"], ["ใครเสนอคำอธิบายปรากฏการณ์โฟโตอิเล็กทริกด้วยแนวคิดควอนตัมแสง?", ["อัลเบิร์ต ไอน์สไตน์", "ดอลตัน", "อาร์คิมิดีส", "กาลิเลโอ"], 0, "ไอน์สไตน์อธิบายแสงเป็นควอนตัมพลังงาน"], ["พลังงานจลน์สูงสุดของโฟโตอิเล็กตรอนคำนวณได้จากข้อใด?", ["Kmax = hf + W", "Kmax = hf − W", "Kmax = W − hf", "Kmax = h/f"], 1, "สมการโฟโตอิเล็กทริก Kmax = hf − W"], ["ถ้าความถี่แสงต่ำกว่าความถี่ขีดเริ่ม ปริมาณแสงมากขึ้นจะทำให้ปล่อยอิเล็กตรอนหรือไม่?", ["ปล่อยทันที", "ปล่อยเมื่อแสงสีเข้มขึ้น", "ไม่ปล่อยตามแบบจำลองโฟโตอิเล็กทริกพื้นฐาน", "ปล่อยนิวตรอนแทน"], 2, "ถ้า hf < W โฟตอนมีพลังงานไม่พอ"], ["เมื่อเพิ่มความเข้มแสงโดยคงความถี่เหนือค่าขีดเริ่ม จำนวนโฟโตอิเล็กตรอนโดยทั่วไปเป็นอย่างไร?", ["ลดลงเสมอ", "ไม่เปลี่ยน", "กลายเป็นโปรตอน", "เพิ่มขึ้น"], 3, "ความเข้มสูงขึ้นหมายถึงโฟตอนต่อวินาทีมากขึ้น จึงปล่อยอิเล็กตรอนได้มากขึ้นโดยทั่วไป"], ["ฟังก์ชันงาน (work function) หมายถึงอะไร?", ["พลังงานต่ำสุดที่ใช้ปลดปล่อยอิเล็กตรอนจากผิววัสดุ", "พลังงานจลน์ทั้งหมด", "อุณหภูมิของโลหะ", "ความถี่ของอิเล็กตรอน"], 0, "ฟังก์ชันงานคือพลังงานต่ำสุดในการดึงอิเล็กตรอนออกจากผิว"], ["สมมติฐานเดอบรอยล์ระบุว่าอนุภาคที่มีโมเมนตัมมีสิ่งใดสัมพันธ์ด้วย?", ["ประจุบวกเสมอ", "ความยาวคลื่น", "แสงสีแดงเสมอ", "อุณหภูมิ 0 K"], 1, "เดอบรอยล์เสนอความยาวคลื่นของอนุภาค λ = h/p"], ["สมการความยาวคลื่นเดอบรอยล์คือข้อใด?", ["λ = hp", "λ = p/h", "λ = h/p", "λ = h + p"], 2, "ความยาวคลื่นเดอบรอยล์ λ = h/p"], ["เมื่อโมเมนตัมของอนุภาคเพิ่มขึ้น ความยาวคลื่นเดอบรอยล์เป็นอย่างไร?", ["เพิ่มขึ้น", "คงเดิม", "เพิ่มเป็นกำลังสอง", "ลดลง"], 3, "λ แปรผกผันกับ p"], ["การทดลองเดวิสสัน–เจอร์เมอร์สนับสนุนสมบัติใดของอิเล็กตรอน?", ["การเลี้ยวเบนแบบคลื่น", "การไม่มีประจุ", "การเป็นโปรตอน", "การสลายตัวแบบแอลฟา"], 0, "ผลการเลี้ยวเบนของอิเล็กตรอนแสดงสมบัติแบบคลื่น"], ["ปรากฏการณ์ใดเป็นหลักฐานสมบัติคลื่นของแสง?", ["โฟโตอิเล็กทริก", "การแทรกสอด", "การปลดปล่อยอิเล็กตรอน", "การถ่ายเทพลังงานทีละโฟตอน"], 1, "การแทรกสอดเป็นพฤติกรรมของคลื่น"], ["กล้องจุลทรรศน์อิเล็กตรอนอาศัยสมบัติใดในการให้รายละเอียดสูง?", ["แรงลอยตัว", "การสะท้อนเสียง", "ความยาวคลื่นเดอบรอยล์ของอิเล็กตรอนที่สั้น", "สีของลำอิเล็กตรอน"], 2, "คลื่นอิเล็กตรอนที่สั้นช่วยให้ความละเอียดเชิงพื้นที่สูง"], ["แนวคิดทวิภาวะของคลื่นและอนุภาคหมายถึงอะไร?", ["ทุกวัตถุต้องมองเห็นเป็นคลื่น", "แสงเป็นคลื่นอย่างเดียว", "อิเล็กตรอนเป็นอนุภาคอย่างเดียว", "ระบบควอนตัมแสดงสมบัติแบบคลื่นและอนุภาคตามการทดลอง"], 3, "ผลที่สังเกตขึ้นกับวิธีทดลองและปฏิสัมพันธ์ในการตรวจวัด"], ["แบบจำลองกลุ่มหมอกอิเล็กตรอนเน้นอธิบายสิ่งใด?", ["บริเวณความน่าจะเป็นที่จะพบอิเล็กตรอน", "วงโคจรกลมแน่นอน", "อะตอมไม่มีนิวเคลียส", "อิเล็กตรอนอยู่นิ่ง"], 0, "ออร์บิทัลเชื่อมโยงกับความน่าจะเป็นในการพบอิเล็กตรอน"], ["สมการชโรดิงเงอร์ใช้ศึกษาสิ่งใด?", ["แรงโน้มถ่วงดาวเคราะห์เท่านั้น", "สถานะควอนตัมของระบบ", "จำนวนชั้นบรรยากาศ", "ความร้อนแฝง"], 1, "สมการชโรดิงเงอร์เป็นพื้นฐานอธิบายสถานะของระบบควอนตัม"], ["เมื่ออิเล็กตรอนจาก n = 4 ลง n = 2 ของไฮโดรเจน โฟตอนอยู่ในอนุกรมใด?", ["ไลแมน", "พาเชน", "บัลเมอร์", "แบรกเกตต์"], 2, "ปลายทาง n_f = 2 คืออนุกรมบัลเมอร์"], ["ถ้าโฟตอนสองตัวมีความถี่ f และ 2f ตัวที่มีความถี่ 2f มีพลังงานเท่าใดเมื่อเทียบกับตัวแรก?", ["เท่าเดิม", "ครึ่งหนึ่ง", "4 เท่า", "2 เท่า"], 3, "E = hf จึงเพิ่มเป็นสองเท่า"]];
+const ladders={5:11,16:24,28:34},snakes={19:13,31:26,38:33};
+const $=id=>document.getElementById(id);
+const ITEMS={
+ sword:[{name:'ดาบไม้',icon:'🪵',grade:'C',power:5},{name:'ดาบเหล็ก',icon:'🗡️',grade:'B',power:12},{name:'ดาบทอง',icon:'⚔️',grade:'A',power:20},{name:'ดาบแพลทินัม',icon:'⚔️',grade:'S',power:29}],
+ armor:[{name:'ชุดผ้า',icon:'🥼',grade:'C',power:2},{name:'เกราะหนัง',icon:'🦺',grade:'B',power:5},{name:'เกราะทอง',icon:'🛡️',grade:'A',power:9},{name:'เกราะมังกร',icon:'🛡️',grade:'S',power:13}],
+ magic:[{name:'คาถาประกายไฟ',icon:'✨',grade:'C',power:6},{name:'ลูกแก้วสายฟ้า',icon:'🔮',grade:'B',power:14},{name:'คฑาแช่แข็ง',icon:'🪄',grade:'A',power:23},{name:'คทาดาราควอนตัม',icon:'🌠',grade:'S',power:32}]
 };
-
-const orbitals = [
-  ['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]
-];
-
-function electronConfig(Z){
-  let left = Z;
-  const parts = [];
-  const shellMap = {};
-  for(const [orb, cap] of orbitals){
-    if(left<=0) break;
-    const fill = Math.min(cap,left);
-    const n = orb[0];
-    parts.push(`${orb}<tspan baseline-shift="super" font-size="11">${fill}</tspan>`);
-    shellMap[n] = (shellMap[n]||0)+fill;
-    left -= fill;
-  }
-  const shell = Object.keys(shellMap).sort((a,b)=>+a-+b).map(k=>shellMap[k]).join(', ');
-  return {subshellHTML: parts.join(' '), shell};
-}
-
-function electronConfigText(Z){
-  let left = Z;
-  const parts = [];
-  for(const [orb, cap] of orbitals){
-    if(left<=0) break;
-    const fill = Math.min(cap,left);
-    parts.push(`${orb}${toSup(fill)}`);
-    left -= fill;
-  }
-  return parts.join(' ');
-}
-
-function valenceFromGroup(group){
-  if(group==='8A') return '8 (ยกเว้น He มี 2)';
-  return String(parseInt(group));
-}
-
-function noteFor(el){
-  return `อะตอม ${el.name} มีเลขอะตอม ${el.Z} ดังนั้นอะตอมที่เป็นกลางจะมีอิเล็กตรอน ${el.Z} ตัว การจัดเรียงแบบหลักใช้สำหรับดูจำนวนอิเล็กตรอนในแต่ละชั้นพลังงาน ส่วนการจัดเรียงแบบย่อยใช้ทบทวนลำดับการเติมอิเล็กตรอนให้ละเอียดขึ้น`;
-}
-
-function toSup(num){
-  const map={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
-  return String(num).split('').map(c=>map[c]||c).join('');
-}
-
-const wheelSvg = document.getElementById('wheelSvg');
-const wheelBox = document.getElementById('wheelBox');
-const throwBtn = document.getElementById('throwBtn');
-const pauseBtn = document.getElementById('pauseBtn');
-const clearBtn = document.getElementById('clearBtn');
-const latestSymbol = document.getElementById('latestSymbol');
-const latestName = document.getElementById('latestName');
-const drawCount = document.getElementById('drawCount');
-const historyBox = document.getElementById('historyBox');
-const elementSelect = document.getElementById('elementSelect');
-const showBtn = document.getElementById('showBtn');
-const dartLayer = document.getElementById('dartLayer');
-const impactRing = document.getElementById('impactRing');
-const hitLabel = document.getElementById('hitLabel');
-
-let angle = 0;
-let speed = 0.0028;
-let paused = false;
-let lastTime = 0;
-let count = 0;
-let history = [];
-let phase = "spinning"; // spinning | flying | hit
-
-function polar(cx,cy,r,ang){ return {x: cx + r*Math.cos(ang), y: cy + r*Math.sin(ang)}; }
-function sectorPath(cx,cy,r1,r2,a0,a1){
-  const large = (a1-a0) > Math.PI ? 1 : 0;
-  const p1 = polar(cx,cy,r2,a0), p2 = polar(cx,cy,r2,a1), p3 = polar(cx,cy,r1,a1), p4 = polar(cx,cy,r1,a0);
-  return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r2} ${r2} 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${r1} ${r1} 0 ${large} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
-}
-
-function renderWheel(){
-  const N = elements.length;
-  const cx=350, cy=350, rOuter=325, rInner=115;
-  let svg = `<defs>
-      <radialGradient id="rim" cx="50%" cy="45%" r="70%">
-        <stop offset="0%" stop-color="#f8fafc" stop-opacity=".92"/>
-        <stop offset="100%" stop-color="#cbd5e1" stop-opacity=".35"/>
-      </radialGradient>
-    </defs>`;
-  svg += `<circle cx="350" cy="350" r="336" fill="url(#rim)" opacity="0.65"/>`;
-
-  for(let i=0;i<N;i++){
-    const el = elements[i];
-    const step = Math.PI*2/N;
-    const a0 = -Math.PI/2 + angle + i*step;
-    const a1 = a0 + step;
-    const mid = (a0+a1)/2;
-    const [c1,c2] = groupColor[el.group];
-    svg += `<path d="${sectorPath(cx,cy,rInner,rOuter,a0,a1)}" fill="${c1}" opacity="0.96" stroke="rgba(255,255,255,.55)" stroke-width="1"/>`;
-    const lab = polar(cx,cy,250,mid);
-    const deg = mid*180/Math.PI + 90;
-    const textColor = el.group==='2A' || el.group==='8A' ? '#111827' : '#ffffff';
-    svg += `<g transform="translate(${lab.x.toFixed(1)} ${lab.y.toFixed(1)}) rotate(${deg.toFixed(1)})">
-      <text x="0" y="-10" text-anchor="middle" font-size="17" font-weight="900" fill="${textColor}" style="letter-spacing:.3px;">${el.symbol}</text>
-      <text x="0" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="${textColor}">${el.Z}</text>
-    </g>`;
-  }
-
-  // inner ring
-  svg += `<circle cx="350" cy="350" r="107" fill="#0f172a" stroke="rgba(255,255,255,.3)" stroke-width="10"/>`;
-  svg += `<circle cx="350" cy="350" r="80" fill="#111827" stroke="rgba(255,255,255,.08)" stroke-width="2"/>`;
-  wheelSvg.innerHTML = svg;
-}
-
-function selectedIndex(){
-  // วงล้อวาดช่องแรกที่มุม -90° ดังนั้นมุมที่ลูกดอกปักคือ -90°
-  const step = Math.PI*2/elements.length;
-  const normal = ((-angle % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
-  return Math.floor(normal / step) % elements.length;
-}
-
-function openAnswer(el){
-  const cfg = electronConfig(el.Z);
-  document.getElementById('cardSymbol').textContent = el.symbol;
-  document.getElementById('cardName').textContent = el.name;
-  document.getElementById('cardMeta').textContent = `${el.en} • หมู่ ${el.group} • คาบ ${el.period}`;
-  document.getElementById('cardTags').innerHTML = `<span class="tag">ธาตุหมู่ ${el.group}</span><span class="tag">Main Group</span>`;
-  document.getElementById('cardZ').textContent = el.Z;
-  document.getElementById('cardShell').textContent = cfg.shell;
-  document.getElementById('cardSubshell').textContent = electronConfigText(el.Z);
-  document.getElementById('cardValence').textContent = valenceFromGroup(el.group);
-  document.getElementById('cardNote').textContent = noteFor(el);
-  elementSelect.value = String(el.Z);
-  document.getElementById('answerCard').classList.remove('flash');
-  void document.getElementById('answerCard').offsetWidth;
-  document.getElementById('answerCard').classList.add('flash');
-}
-
-function addHistory(el){
-  history.unshift(el);
-  history = history.slice(0,18);
-  historyBox.innerHTML = history.map((h,i)=>`<button class="chip" data-z="${h.Z}" title="เปิดเฉลย ${h.name}"><b>${h.symbol}</b> ${h.name}</button>`).join('');
-  historyBox.querySelectorAll('.chip').forEach(btn=>btn.onclick=()=>{
-    const z = Number(btn.dataset.z);
-    const el2 = elements.find(e=>e.Z===z);
-    if(el2) openAnswer(el2);
-  });
-}
-
-function startNextRound(){
-  phase = 'spinning';
-  paused = false;
-  dartLayer.className='dart-layer';
-  impactRing.className='impact-ring';
-  hitLabel.hidden=true;
-  throwBtn.textContent='🎯 ปาเป้า!';
-  pauseBtn.disabled=false;
-  pauseBtn.textContent='⏸️ พักวงล้อ';
-  lastTime=0;
-}
-
-function finishThrow(){
-  if(phase!=='flying') return;
-  phase='hit';
-  paused=true;
-  const idx=selectedIndex();
-  const el=elements[idx];
-  count++;
-  latestSymbol.textContent=el.symbol;
-  latestName.textContent=`${el.name} (${el.en}) • Z = ${el.Z}`;
-  drawCount.textContent=count;
-  addHistory(el);
-  elementSelect.value=String(el.Z); // เตรียมธาตุในช่องเฉลย แต่ไม่เปิดเผยคำตอบอัตโนมัติ
-  dartLayer.className='dart-layer stuck';
-  impactRing.className='impact-ring';
-  void impactRing.offsetWidth;
-  impactRing.classList.add('burst');
-  hitLabel.textContent=`🎯 ${el.symbol} — ${el.name}`;
-  hitLabel.hidden=false;
-  throwBtn.textContent='🔄 หมุนรอบใหม่';
-  throwBtn.disabled=false;
-  pauseBtn.disabled=true;
-}
-
-function throwDart(){
-  if(phase==='hit'){startNextRound();return;}
-  if(phase==='flying')return;
-  phase='flying';
-  paused=false;
-  throwBtn.disabled=true;
-  pauseBtn.disabled=true;
-  dartLayer.className='dart-layer';
-  void dartLayer.offsetWidth;
-  dartLayer.classList.add('flying');
-  // ใช้ animationend เพื่อหยุดวงล้อ ณ จังหวะปลายลูกดอกปักลงไปจริง ๆ
-}
-dartLayer.addEventListener('animationend',e=>{
-  if(e.animationName==='dartFlight') finishThrow();
-});
-
-function animate(t){
-  if(!lastTime) lastTime=t;
-  const dt = t-lastTime;
-  lastTime=t;
-  if(!paused){ angle += speed*dt; renderWheel(); }
-  requestAnimationFrame(animate);
-}
-
-function setupSelect(){
-  elementSelect.innerHTML = elements
-    .slice()
-    .sort((a,b)=>a.Z-b.Z)
-    .map(el=>`<option value="${el.Z}">${el.symbol} — ${el.name} (Z=${el.Z}, หมู่ ${el.group})</option>`)
-    .join('');
-  elementSelect.value = '11';
-}
-
-throwBtn.addEventListener('click', throwDart);
-pauseBtn.addEventListener('click', ()=>{ if(phase!=='spinning') return; paused = !paused; pauseBtn.textContent = paused ? '▶️ เล่นต่อ' : '⏸️ พักวงล้อ'; });
-clearBtn.addEventListener('click', ()=>{ history=[]; historyBox.innerHTML=''; count=0; drawCount.textContent='0'; latestSymbol.textContent='—'; latestName.textContent='ยังไม่ได้สุ่ม'; startNextRound(); });
-showBtn.addEventListener('click', ()=>{
-  const el = elements.find(e=>e.Z===Number(elementSelect.value));
-  if(el) openAnswer(el);
-});
-wheelBox.addEventListener('click', throwDart);
-setupSelect();
-openAnswer(elements.find(e=>e.Z===11));
-renderWheel();
-requestAnimationFrame(animate);
+const KIND={sword:'อาวุธ',armor:'เกราะ',magic:'เวทมนตร์'};
+const random=n=>Math.floor(Math.random()*n),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=(kind,tier)=>({kind,tier,id:Date.now()+Math.random()});
+function fresh(){return {position:0,round:1,die:null,phase:'ready',questionCell:null,result:null,items:[],equipped:{sword:null,armor:null,magic:null},pending:null,log:[],battle:null}}
+let s;try{s=JSON.parse(localStorage.getItem('atomicDragonRPGv2'))||fresh();if(!s.equipped||!Array.isArray(s.items))throw 0}catch{s=fresh()}
+const save=()=>localStorage.setItem('atomicDragonRPGv2',JSON.stringify(s));
+const detail=i=>ITEMS[i.kind][i.tier], get=k=>s.items.find(i=>i.id===s.equipped[k]), gearpower=()=>['sword','armor','magic'].reduce((a,k)=>a+(get(k)?detail(get(k)).power:0),0);
+function note(t){s.log.unshift(t);s.log=s.log.slice(0,25)}
+function board(){let cells=[];for(let row=4;row>=0;row--){let vals=Array.from({length:8},(_,i)=>row*8+i+1);if(row%2)vals.reverse();cells.push(...vals)}$('board').innerHTML=cells.map(n=>{const special=n===40?'finish':ladders[n]?'ladder':snakes[n]?'snake':'';return `<div class="cell ${special}" title="ช่อง ${n}"><span class="num">${n}</span><span class="cicon">${n===40?'🐉':ladders[n]?'🪜':snakes[n]?'🐍':'⚛️'}</span>${n===s.position?'<span class="token">🧙</span>':''}<span class="small">${ladders[n]?'ไป '+ladders[n]:snakes[n]?'ไป '+snakes[n]:n===40?'บอส':'คำถาม'}</span></div>`}).join('')}
+function gear(){const slots=['sword','armor','magic'];$('equipped').innerHTML=slots.map(k=>{const i=get(k),d=i&&detail(i);return `<div class="slot"><span class="slabel">${KIND[k]}</span><span class="art">${d?d.icon:'❔'}</span><strong>${d?esc(d.name):'ยังไม่มี'}</strong><span class="slabel">${d?'เกรด '+d.grade+' • '+d.power+' พลัง':'—'}</span></div>`}).join('');$('inventory').innerHTML=s.items.length?s.items.map(i=>{const d=detail(i),eq=s.equipped[i.kind]===i.id;return `<div class="item"><span class="art">${d.icon}</span><span class="iteminfo"><strong>${esc(d.name)} • ${d.grade}</strong><small>${KIND[i.kind]} • +${d.power} พลัง${eq?' • กำลังใช้':''}</small></span>${eq?'✅':`<button data-equip="${i.id}">ใช้ชิ้นนี้</button>`}</div>`}).join(''):'<div class="item">ยังไม่มีไอเทม</div>';$('inventory').querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{if(s.phase==='combat')return;let i=s.items.find(x=>String(x.id)===b.dataset.equip);if(i){s.equipped[i.kind]=i.id;note('🎒 เปลี่ยนเป็น '+detail(i).name);render()}})}
+function displayBattle(){const b=s.battle||{hero:100,dragon:100};$('playerHP').textContent=b.hero+'/100';$('dragonHP').textContent=b.dragon+'/100';$('playerBar').style.width=b.hero+'%';$('dragonBar').style.width=b.dragon+'%';$('combatLog').textContent=b.message||'เตรียมตัวต่อสู้!'}
+function render(){board();$('position').textContent=s.position;$('round').textContent=s.round;$('power').textContent=gearpower();$('positionBadge').textContent='ช่อง '+s.position+' / 40';$('dice').textContent=s.die?['','⚀','⚁','⚂','⚃','⚄','⚅'][s.die]:'🎲';$('roll').disabled=s.phase!=='ready';$('roll').textContent=s.phase==='ready'?'🎲 ทอยลูกเต๋า':'🎲 รอตอบคำถาม';$('questionPane').classList.toggle('hidden',!['question','review','loot'].includes(s.phase));$('feedback').classList.toggle('hidden',!['review','loot'].includes(s.phase));$('continue').classList.toggle('hidden',s.phase!=='review');$('bossPane').classList.toggle('hidden',!['boss','countdown','combat','win','lose'].includes(s.phase));$('fight').classList.toggle('hidden',s.phase!=='boss');$('retry').classList.toggle('hidden',s.phase!=='lose');$('returnMap').classList.toggle('hidden',!['win','lose'].includes(s.phase));$('countdownOverlay').classList.toggle('hidden',s.phase!=='countdown');$('lootModal').classList.toggle('hidden',s.phase!=='loot');
+const bossResult=$('bossResult');bossResult.classList.add('hidden'); if(s.phase==='boss'){$('combatLog').textContent='มังกรตัวใหญ่กำลังรออยู่... กดเริ่มต่อสู้เพื่อเข้าสู่ด่านบอส';} if(s.phase==='countdown'){$('combatLog').textContent='เตรียมตัว! การต่อสู้กำลังจะเริ่ม';} if(s.phase==='combat'){$('combatLog').textContent=s.battle?.message||'การต่อสู้กำลังดำเนินอยู่!';} if(s.phase==='win'){bossResult.textContent='🏆 คุณปราบมังกรสำเร็จแล้ว!';bossResult.className='boss-result win';bossResult.classList.remove('hidden');} if(s.phase==='lose'){bossResult.textContent='🐉 มังกรยังแข็งแกร่งอยู่... กลับไปฟาร์มไอเทมแล้วมาลองใหม่!';bossResult.className='boss-result lose';bossResult.classList.remove('hidden');}displayBattle();
+const status={ready:'ทอยลูกเต๋าเพื่อเดินทาง',question:'⚛️ ตอบคำถามเพื่อรับไอเทม',loot:'🎁 เลือกไอเทมใหม่',review:'📖 อ่านเฉลยแล้วเดินต่อ',boss:'🐉 ถึงด่านมังกรแล้ว',countdown:'3 2 1 เตรียมสู้!',combat:'⚔️ กำลังสู้!',win:'🏆 ปราบมังกรสำเร็จ',lose:'💪 กลับไปฝึกฝนได้'};$('status').textContent=status[s.phase]||'';
+if(['question','review','loot'].includes(s.phase)){const q=QUESTIONS[s.questionCell-1];$('qnum').textContent='ภารกิจช่อง '+s.questionCell;$('qtext').textContent=q[0];$('answers').innerHTML=q[1].map((v,j)=>{let review=s.phase!=='question';let cl=review&&j===q[2]?'correct':review&&j===s.result?.choice&&!s.result.correct?'wrong':'';return `<button class="answer ${cl}" data-choice="${j}" ${review?'disabled':''}><span class="letter">${'กขคง'[j]}</span><span>${esc(v)}</span></button>`}).join('');$('answers').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(Number(b.dataset.choice)));if(s.phase!=='question'){$('feedback').className='feedback '+(s.result.correct?'good':'bad');$('feedback').innerHTML='<strong>'+(s.result.correct?'✅ ตอบถูก! ได้โอกาสรับของระดับสูง':'❌ ตอบผิด! รับไอเทมธรรมดา และอาจถูกลดเกรด')+'</strong><div>เฉลย: '+esc(q[1][q[2]])+'</div><div>'+esc(q[3])+'</div>'}}
+if(s.phase==='loot'&&s.pending){const d=detail(s.pending);$('lootArt').textContent=d.icon;$('lootName').textContent=d.name+' • เกรด '+d.grade;$('lootDesc').textContent=KIND[s.pending.kind]+' • พลัง '+d.power+' | เลือกสวมทันทีหรือเก็บเข้าคลังเพื่อใช้ภายหลัง'}
+gear();$('history').innerHTML=s.log.length?s.log.map(v=>'<div>• '+esc(v)+'</div>').join(''):'เริ่มการเดินทางได้เลย';save()}
+function roll(){if(s.phase!=='ready')return;let d=1+random(6),landing=Math.min(40,s.position+d);s.die=d;if(ladders[landing]){note('🪜 ช่อง '+landing+' ขึ้นบันไดไป '+ladders[landing]);landing=ladders[landing]}else if(snakes[landing]){note('🐍 ช่อง '+landing+' โดนงูพาไป '+snakes[landing]);landing=snakes[landing]}s.position=landing;s.questionCell=landing;s.phase='question';note('🎲 ทอยได้ '+d+' เดินสู่ช่อง '+landing);render()}
+function downgrade(){let kinds=['sword','armor','magic'].filter(k=>get(k)&&get(k).tier>0);if(!kinds.length)return;let k=kinds[random(kinds.length)],i=get(k);i.tier--;note('⚠️ ถูกลดเกรด '+KIND[k]+' เป็น '+detail(i).name)}
+function answer(choice){if(s.phase!=='question')return;let q=QUESTIONS[s.questionCell-1],correct=choice===q[2];s.result={choice,correct};let k=['sword','armor','magic'][random(3)];let tier=correct?[2,2,2,3][random(4)]:0;if(!correct)downgrade();s.pending=mk(k,tier);note((correct?'✅ ตอบถูก ':'❌ ตอบผิด ')+'ช่อง '+s.questionCell+' ได้ '+detail(s.pending).name);s.phase='loot';render()}
+function claim(equip){if(s.phase!=='loot'||!s.pending)return;let i=s.pending;s.items.push(i);if(equip||!get(i.kind))s.equipped[i.kind]=i.id;note('🎁 '+(equip?'สวมใส่':'เก็บไว้')+' '+detail(i).name);s.pending=null;s.phase='review';render()}
+function go(){if(s.phase!=='review')return;s.phase=s.position===40?'boss':'ready';s.result=null;s.battle=s.position===40?{hero:100,dragon:100,message:'เตรียมตัวต่อสู้!'}:null;render()}
+async function startCountdown(){if(s.phase!=='boss'||fighting)return;s.phase='countdown';render();const seq=['3','2','1','สู้!'];for(const x of seq){$('countdownNumber').textContent=x;await new Promise(r=>setTimeout(r,850));}fight(true)}
+function flash(id,act,amount){let el=$(id);el.classList.remove('attack-hero','attack-dragon','hit');void el.offsetWidth;el.classList.add(act,'hit');el.querySelector('.damage').textContent=amount>0?'-'+amount:'❄️';setTimeout(()=>el.classList.remove(act,'hit'),750)}
+let fighting=false;
+function finishCombat(){let b=s.battle;s.phase=b.dragon<=0?'win':'lose';note(s.phase==='win'?'🏆 ปราบมังกรสำเร็จแล้ว!':'🐉 มังกรชนะครั้งนี้ ลองสะสมอุปกรณ์เพิ่ม');fighting=false;render()}
+async function fight(fromCountdown){if(!(s.phase==='boss'||s.phase==='countdown')||fighting)return;fighting=true;s.phase='combat';s.battle={hero:100,dragon:100,message:'เตรียมประจันหน้ามังกรควอนตัม!'};render();let weapon=get('sword'),armor=get('armor'),magic=get('magic');let w=weapon?detail(weapon).power:3,a=armor?detail(armor).power:0,m=magic?detail(magic).power:0;for(let t=0;t<12&&s.phase==='combat';t++){
+await new Promise(r=>setTimeout(r,550));let dmg=w+random(7)+(t===0?m:0);if(t===0&&magic&&magic.tier>=2){s.battle.message='🪄 ใช้ '+detail(magic).name+'! แช่แข็ง/โจมตีเวทมังกร';flash('dragonSprite','attack-dragon',dmg)}else{s.battle.message='⚔️ คุณโจมตีด้วย '+(weapon?detail(weapon).name:'มือเปล่า')+' สร้างความเสียหาย '+dmg;flash('heroSprite','attack-hero',dmg);flash('dragonSprite','hit',dmg)}s.battle.dragon=Math.max(0,s.battle.dragon-dmg);displayBattle();if(s.battle.dragon<=0)break;
+await new Promise(r=>setTimeout(r,900));let raw=14+random(9),taken=Math.max(3,raw-Math.round(a*.7));s.battle.hero=Math.max(0,s.battle.hero-taken);s.battle.message='🔥 มังกรพ่นไฟ! เกราะช่วยลดความเสียหาย เหลือ -'+taken+' HP';flash('dragonSprite','attack-dragon',0);flash('heroSprite','hit',taken);displayBattle();if(s.battle.hero<=0)break;
+await new Promise(r=>setTimeout(r,700));}
+await new Promise(r=>setTimeout(r,850));if(s.phase==='combat')finishCombat()}
+function retry(){if(s.phase!=='lose')return;s.position=0;s.die=null;s.phase='ready';s.questionCell=null;s.result=null;s.battle=null;s.round++;note('🔁 เริ่มการเดินทางรอบ '+s.round+' เก็บไอเทมเดิมไว้ทั้งหมด');render()}
+function restart(){if(!confirm('เริ่มใหม่และล้างคลังไอเทมทั้งหมดใช่ไหม?'))return;s=fresh();render()}
+$('roll').onclick=roll;$('continue').onclick=go;$('fight').onclick=startCountdown;$('retry').onclick=retry;$('returnMap').onclick=()=>{if(['win','lose'].includes(s.phase)){s.phase='ready';s.position=0;s.questionCell=null;s.result=null;s.battle=null;s.round+= (s.phase==='win'?0:0); render();}};$('restart').onclick=restart;$('equipNew').onclick=()=>claim(true);$('keepNew').onclick=()=>claim(false);
+if(s.phase==='combat'||s.phase==='countdown')s.phase='boss';render();
 </script>
-
 <a href="../../index.html" class="__home_btn" aria-label="กลับคลังเกม">⌂ กลับคลังเกม</a>
 <style>.__home_btn{position:fixed;bottom:14px;left:14px;z-index:2147483640;background:rgba(12,20,40,.92);color:#fff!important;border:1px solid rgba(255,255,255,.35);padding:10px 15px;border-radius:999px;box-shadow:0 6px 18px #0005;font:bold 14px Tahoma, sans-serif;text-decoration:none!important;backdrop-filter:blur(6px)}.__home_btn:hover{background:#2c5282}</style>
-</body>
-</html>
+</body></html>
