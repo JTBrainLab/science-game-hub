@@ -185,4 +185,290 @@ if (s.phase === 'loot') {
 render();
 </script>
 
+<!-- ระบบรางวัลใหม่ + เอฟเฟกต์ต่อสู้มังกร -->
+<style>
+/* มังกรยุโรปและสนามต่อสู้ */
+#dragonSprite svg {
+  width: min(27vw, 210px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 13px #0009)
+          drop-shadow(0 0 18px #ef444477);
+}
+#dragonSprite .wing-left {
+  transform-origin: 145px 130px;
+  animation: flapLeft 1.15s ease-in-out infinite alternate;
+}
+#dragonSprite .wing-right {
+  transform-origin: 195px 125px;
+  animation: flapRight 1.15s ease-in-out infinite alternate;
+}
+@keyframes flapLeft {
+  to { transform: rotate(-12deg); }
+}
+@keyframes flapRight {
+  to { transform: rotate(10deg); }
+}
+
+/* เอฟเฟกต์ฟันดาบและยิงเวท */
+.battle-projectile {
+  position: absolute;
+  z-index: 10;
+  top: 42%;
+  font-size: 52px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px #fff8);
+}
+.battle-projectile.hero-shot {
+  animation: flyToDragon .7s ease-in forwards;
+}
+.battle-projectile.dragon-shot {
+  animation: flyToHero .7s ease-in forwards;
+}
+@keyframes flyToDragon {
+  0%   { left: 22%; opacity: 0; transform: scale(.4) rotate(-40deg); }
+  25%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 74%; opacity: 0; transform: scale(1.5) rotate(50deg); }
+}
+@keyframes flyToHero {
+  0%   { left: 74%; opacity: 0; transform: scale(.4); }
+  25%  { opacity: 1; }
+  100% { left: 22%; opacity: 0; transform: scale(1.8); }
+}
+</style>
+
+<script>
+/* ==================================
+   1. ระบบรางวัลใหม่
+   ================================== */
+
+// กำหนดระดับอุปกรณ์สูงสุดตามตำแหน่งบนกระดาน
+function maxRewardTier(cell) {
+  if (cell <= 10) return 0; // เลเวล 1
+  if (cell <= 20) return 1; // เลเวล 2
+  if (cell <= 30) return 2; // เลเวล 3
+  return 3;                 // เลเวล 4
+}
+
+// เมื่อเด็กตอบถูก
+function rewardCorrect() {
+  const limit = maxRewardTier(s.questionCell);
+
+  // หาอุปกรณ์ที่ยังสามารถเพิ่มเลเวลได้
+  const available = ['sword', 'armor', 'magic'].filter(kind => {
+    const item = get(kind);
+    return !item || item.tier < limit;
+  });
+
+  if (!available.length) {
+    return 'อุปกรณ์ถึงระดับสูงสุดของช่วงนี้แล้ว';
+  }
+
+  // เลือกอุปกรณ์ให้โดยอัตโนมัติ
+  const kind = available[random(available.length)];
+  let item = get(kind);
+
+  if (!item) {
+    item = mk(kind, 0);
+    s.items.push(item);
+    s.equipped[kind] = item.id;
+  } else {
+    item.tier++;
+  }
+
+  const d = detail(item);
+  return 'ได้รับ ' + d.name +
+         ' (เลเวล ' + (item.tier + 1) + ')';
+}
+
+/* ==================================
+   2. เปลี่ยนวิธีตรวจคำตอบ
+   ================================== */
+
+answer = function(choice) {
+  if (s.phase !== 'question') return;
+
+  const q = QUESTIONS[s.questionCell - 1];
+  const correct = choice === q[2];
+
+  let message;
+
+  if (correct) {
+    message = rewardCorrect();
+  } else {
+    // ตอบผิด: ของทั้งหมดคงเดิม
+    message = 'ตอบผิด — อุปกรณ์ทั้งหมดคงเดิม';
+  }
+
+  s.result = { choice, correct };
+  s.pending = null;
+  s.phase = 'review';
+
+  note((correct ? '✅ ' : '❌ ') + message);
+
+  render();
+
+  const feedback = document.getElementById('feedback');
+  const info = document.createElement('div');
+  info.style.cssText =
+    'margin-top:10px;font-weight:800;color:#ffe2a0';
+  info.textContent = '🎒 ' + message;
+
+  feedback.appendChild(info);
+};
+
+/* ==================================
+   3. แสดงอุปกรณ์อัตโนมัติ
+   ================================== */
+
+gear = function() {
+  const kinds = ['sword', 'armor', 'magic'];
+
+  document.getElementById('equipped').innerHTML =
+    kinds.map(kind => {
+      const item = get(kind);
+      const d = item && detail(item);
+
+      return '<div class="slot">' +
+        '<span class="slabel">' + KIND[kind] + '</span>' +
+        '<span class="art">' + (d ? d.icon : '❔') + '</span>' +
+        '<strong>' + (d ? d.name : 'ยังไม่มี') + '</strong>' +
+        '<span class="slabel">เลเวล ' +
+        (item ? item.tier + 1 : 0) + '/4</span>' +
+        '</div>';
+    }).join('');
+
+  document.getElementById('inventory').innerHTML =
+    '<div class="item">✅ ตอบถูก: ได้หรืออัปเกรดของอัตโนมัติ ' +
+    '• ❌ ตอบผิด: ของคงเดิม</div>';
+};
+
+/* ==================================
+   4. เปลี่ยนมังกรเป็นมังกรยุโรปมีปีก
+   ================================== */
+
+const dragonEl = document.getElementById('dragonSprite');
+
+dragonEl.innerHTML = `
+<svg viewBox="0 0 320 260" aria-label="มังกรยุโรปมีปีก">
+  <defs>
+    <linearGradient id="dragonSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#831f35"/>
+      <stop offset=".6" stop-color="#491326"/>
+      <stop offset="1" stop-color="#190c19"/>
+    </linearGradient>
+    <linearGradient id="dragonWing">
+      <stop offset="0" stop-color="#a83243"/>
+      <stop offset="1" stop-color="#371126"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ปีก -->
+  <path class="wing-left"
+    d="M145 134 Q90 55 15 17 L35 92 L9 112
+       L66 121 L45 162 Q98 146 145 134"
+    fill="url(#dragonWing)" stroke="#e66c6c"
+    stroke-width="4"/>
+
+  <path class="wing-right"
+    d="M195 127 Q236 42 304 12 L286 86
+       L317 109 L267 120 L284 166
+       Q231 148 195 127"
+    fill="url(#dragonWing)" stroke="#e66c6c"
+    stroke-width="4"/>
+
+  <!-- หาง -->
+  <path d="M130 183 Q54 200 42 238
+           Q95 220 167 210"
+    fill="none" stroke="#50172b"
+    stroke-width="23" stroke-linecap="round"/>
+
+  <!-- ลำตัว -->
+  <path d="M105 129 Q130 91 198 113
+           Q234 157 209 213
+           Q142 243 102 197 Z"
+    fill="url(#dragonSkin)"
+    stroke="#dc686f" stroke-width="4"/>
+
+  <!-- คอยาว -->
+  <path d="M185 146 Q215 99 214 66
+           L243 56 Q263 103 220 177"
+    fill="#56172d"
+    stroke="#dc686f" stroke-width="4"/>
+
+  <!-- ศีรษะและปาก -->
+  <path d="M215 65 L252 51 L280 70
+           L308 83 L279 98 L246 92
+           L217 104 Z"
+    fill="url(#dragonSkin)"
+    stroke="#e77979" stroke-width="4"/>
+
+  <!-- เขา -->
+  <path d="M232 60 L213 20 L248 48 Z
+           M257 57 L267 15 L275 67 Z"
+    fill="#e9bd86"/>
+
+  <!-- ตา -->
+  <ellipse cx="266" cy="75" rx="7" ry="4"
+           fill="#ffd166"/>
+  <circle cx="269" cy="75" r="2" fill="#16090f"/>
+
+  <!-- เขี้ยว -->
+  <path d="M279 96 L286 109 L292 93"
+    fill="#fff0cc"/>
+
+  <!-- กรงเล็บ -->
+  <path d="M122 200 L110 242 L128 232
+           L138 241 L151 216
+           M193 199 L203 240 L217 228
+           L229 236 L224 207"
+    fill="#67203a" stroke="#dd7379"
+    stroke-width="3"/>
+</svg>
+<span class="damage">-0</span>
+`;
+
+/* ==================================
+   5. เพิ่มเอฟเฟกต์ตอนโจมตี
+   ================================== */
+
+const originalFlash = flash;
+
+flash = function(id, act, amount) {
+  originalFlash(id, act, amount);
+
+  const arena = document.querySelector('#bossPane .arena');
+  if (!arena) return;
+
+  const isHero = id === 'heroSprite' && act === 'attack-hero';
+  const isDragon = id === 'dragonSprite' && act === 'attack-dragon';
+
+  if (!isHero && !isDragon) return;
+
+  const projectile = document.createElement('div');
+  projectile.className =
+    'battle-projectile ' +
+    (isHero ? 'hero-shot' : 'dragon-shot');
+
+  if (isHero) {
+    const magic = get('magic');
+    projectile.textContent = magic ? '🔮' : '⚔️';
+  } else {
+    projectile.textContent = '🔥';
+  }
+
+  arena.appendChild(projectile);
+  setTimeout(() => projectile.remove(), 750);
+};
+
+// รองรับเกมที่เคยค้างในหน้าต่างเลือกของเดิม
+if (s.phase === 'loot') {
+  s.pending = null;
+  s.phase = 'review';
+}
+
+render();
+</script>
+
 </body></html>
