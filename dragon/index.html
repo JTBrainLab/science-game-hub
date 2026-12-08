@@ -90,4 +90,99 @@ if(s.phase==='combat'||s.phase==='countdown')s.phase='boss';render();
 </script>
 <a href="../index.html" class="__home_btn">⌂ กลับคลังเกม</a>
 <style>.__home_btn{position:fixed;bottom:14px;left:14px;z-index:2147483640;background:rgba(12,20,40,.92);color:#fff!important;border:1px solid rgba(255,255,255,.35);padding:10px 15px;border-radius:999px;box-shadow:0 6px 18px #0005;font:bold 14px Tahoma, sans-serif;text-decoration:none!important;backdrop-filter:blur(6px)}.__home_btn:hover{background:#2c5282}</style>
+ 
+<!-- ระบบอาวุธอัตโนมัติ -->
+<script>
+window.answer = function(choice) {
+  if (s.phase !== 'question') return;
+
+  const q = QUESTIONS[s.questionCell - 1];
+  const correct = choice === q[2];
+  let message = '';
+
+  s.result = { choice, correct };
+  s.pending = null;
+
+  if (correct) {
+    // ตอบถูก: สุ่มประเภทอุปกรณ์และเพิ่มเลเวลทันที
+    const kind = ['sword', 'armor', 'magic'][random(3)];
+    let item = get(kind);
+
+    if (!item) {
+      item = mk(kind, 0);
+      s.items.push(item);
+      s.equipped[kind] = item.id;
+      message = 'ได้รับ' + KIND[kind] + ' เลเวล 1';
+    } else if (item.tier < 3) {
+      item.tier++;
+      message = KIND[kind] + ' เพิ่มเป็นเลเวล ' + (item.tier + 1);
+    } else {
+      message = KIND[kind] + ' เลเวลสูงสุดแล้ว!';
+    }
+  } else {
+    // ตอบผิด: ลดเลเวลอาวุธที่ใช้อยู่
+    let kind = get('sword') ? 'sword' : null;
+
+    // ถ้ายังไม่มีอาวุธ ให้ลดอุปกรณ์ประเภทอื่นที่มี
+    if (!kind) {
+      const available = ['armor', 'magic'].filter(k => get(k));
+      if (available.length) kind = available[random(available.length)];
+    }
+
+    if (kind) {
+      const item = get(kind);
+      if (item.tier > 0) {
+        item.tier--;
+        message = KIND[kind] + ' ลดเหลือเลเวล ' + (item.tier + 1);
+      } else {
+        // เลเวล 1 ถูกลดเหลือ 0: สูญเสียอุปกรณ์
+        s.items = s.items.filter(i => i.id !== item.id);
+        s.equipped[kind] = null;
+        message = KIND[kind] + ' ถูกทำลาย!';
+      }
+    } else {
+      message = 'ยังไม่มีอุปกรณ์ให้ลดเลเวล';
+    }
+  }
+
+  note((correct ? '✅ ' : '❌ ') + message);
+  s.phase = 'review';
+  render();
+
+  // แสดงผลการเพิ่ม/ลดเลเวลโดยไม่ต้องเลือกเอง
+  const feedback = document.getElementById('feedback');
+  const result = document.createElement('div');
+  result.style.cssText =
+    'margin-top:10px;font-weight:bold;color:#ffe49b';
+  result.textContent = '🎒 ' + message;
+  feedback.appendChild(result);
+};
+
+// ปิดระบบเลือกเก็บหรือสวมอุปกรณ์
+window.gear = function() {
+  const kinds = ['sword', 'armor', 'magic'];
+  document.getElementById('equipped').innerHTML =
+    kinds.map(kind => {
+      const item = get(kind);
+      const d = item && detail(item);
+      return '<div class="slot">' +
+        '<span class="slabel">' + KIND[kind] + '</span>' +
+        '<span class="art">' + (d ? d.icon : '❔') + '</span>' +
+        '<strong>' + (d ? d.name : 'ยังไม่มี') + '</strong>' +
+        '<span class="slabel">เลเวล ' +
+        (item ? item.tier + 1 : 0) + '/4</span></div>';
+    }).join('');
+
+  document.getElementById('inventory').innerHTML =
+    '<div class="item">ระบบอุปกรณ์อัตโนมัติ ไม่มีการเลือกเก็บหรือสวมใส่</div>';
+};
+
+// กรณีมีเกมที่ค้างอยู่ในหน้าเลือกอุปกรณ์เดิม
+if (s.phase === 'loot') {
+  s.pending = null;
+  s.phase = 'review';
+}
+render();
+</script>
+
 </body></html>
