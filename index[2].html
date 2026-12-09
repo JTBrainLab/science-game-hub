@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภารกิจกู้วงจรไฟฟ้า | JTBrainLab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap');
+:root{--bg:#071424;--panel:#12253a;--panel2:#152d45;--line:#2d5370;--mint:#42f5bf;--blue:#66d9ff;--gold:#ffe186;--red:#ff7186;--white:#f2f8ff;--muted:#b4c8db;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174265 0,transparent 55%),linear-gradient(130deg,#071425,#0b1d30);color:var(--white);font-family:Prompt,Tahoma,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}a{color:#9eeaff}h1,h2,h3{font-family:Kanit,Tahoma,sans-serif;margin:0}.site{max-width:1150px;margin:auto;padding:18px 18px 45px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:15px}.brand{letter-spacing:.09em;color:#85f8d6;font-weight:800;font-size:15px}.home{border-radius:999px;text-decoration:none;padding:9px 16px;background:#203b55;color:#e9f7ff;border:1px solid #517999;font-size:12px}.hero{position:relative;overflow:hidden;border:1px solid #386583;border-radius:24px;padding:23px;background:linear-gradient(110deg,#12314b,#163450 55%,#263c64);box-shadow:0 20px 55px #0005}.hero:before{content:"";position:absolute;width:250px;height:250px;border:2px solid #73b8d428;border-radius:50%;right:-60px;top:-120px;box-shadow:0 0 0 48px #73b8d40d,0 0 0 100px #73b8d408}.hero small{color:#afffed;letter-spacing:.14em;font-weight:700}.hero h1{font-size:clamp(27px,4.7vw,48px);line-height:1.2;margin:6px 0}.hero p{font-size:13px;color:#cbdff0;margin:8px 0 0;line-height:1.75;max-width:770px}.shell{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(285px,.65fr);gap:16px;margin-top:16px}.panel{border-radius:21px;border:1px solid #32546e;background:#0f2235;box-shadow:0 10px 32px #0003;padding:17px;min-width:0}.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}.meter{background:#142d43;border-radius:13px;padding:10px;text-align:center;border:1px solid #375a75}.meter b{font:700 23px Kanit;color:var(--gold);display:block;line-height:1.1}.meter small{font-size:11px;color:var(--muted)}.progress-track{height:9px;border-radius:999px;background:#21344b;overflow:hidden;border:1px solid #3d5770}.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#35b9e5,#4bf4ad);transition:width .4s}.subtitle{font-size:12px;margin-top:9px;color:var(--muted)}.circuit-box{min-height:318px;display:flex;align-items:center;justify-content:center;border:1px solid #376780;background:radial-gradient(circle at center,#163b51,#0b2338 85%);border-radius:18px;margin-top:14px;overflow:hidden;position:relative}.circuit-box:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#71dbff0c 1px,transparent 1px),linear-gradient(90deg,#71dbff0c 1px,transparent 1px);background-size:28px 28px;pointer-events:none}.circuit-box svg{width:100%;max-height:380px;position:relative;z-index:1;overflow:visible}.terminal{fill:#42f5bf;stroke:#dcfff7;stroke-width:1}.wire{fill:none;stroke:#8ce5ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.res{fill:#1b3552;stroke:#ffe18a;stroke-width:2.4;rx:5}.rlabel{font-family:Kanit,sans-serif;font-weight:700;fill:#fff1bd;font-size:14px}.endlabel{font-family:Kanit,sans-serif;font-size:15px;font-weight:700;fill:#79ffc9}.circuit-title{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.stage-badge{background:#1a4951;color:#a6ffe8;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}.question{font-size:clamp(19px,2.7vw,25px);font-weight:700;line-height:1.55;margin:16px 0 11px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer{min-height:66px;text-align:left;background:#19354c;color:#e6f7ff;border:1px solid #47718d;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800}.answer:hover:not(:disabled){border-color:#4bf4ba;background:#21485a;transform:translateY(-1px)}.answer:disabled{cursor:default}.letter{background:#244e62;border-radius:7px;padding:5px 9px;color:#afffe8;font-size:14px}.answer.correct{background:#1b624c;border-color:#55e5a5}.answer.wrong{background:#663247;border-color:#ff8398}.feedback{border:1px solid #42627e;border-radius:14px;background:#152d44;padding:13px;margin-top:12px;line-height:1.7;font-size:14px}.feedback.good{border-color:#3dd7a2;background:#123e39}.feedback.bad{border-color:#ee6c81;background:#4d293a}.feedback strong{font-family:Kanit;font-size:18px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{background:#31506e;color:#fff;border-radius:12px;padding:11px 16px;font-weight:700}.btn.primary{background:linear-gradient(115deg,#30cda0,#36bcce);color:#052739}.btn.warn{background:linear-gradient(115deg,#e79447,#f7d266);color:#362614}.btn:disabled{opacity:.45}.side-label{font-weight:700;color:#e1edff}.bombcase{height:235px;position:relative;border:1px solid #5c6874;border-radius:20px;background:linear-gradient(145deg,#2a3746,#1c2937);box-shadow:inset 0 0 30px #0005;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}.bombcase:before{content:"";position:absolute;inset:14px;border:2px dashed #63708066;border-radius:14px;pointer-events:none}.bomb-graphic{font-size:94px;line-height:1;filter:drop-shadow(0 6px 10px #000a);transition:.22s}.bomb-signal{border:2px solid #ff7b7b;color:#ffd5d5;padding:5px 14px;background:#5e2628;border-radius:7px;font:800 23px Kanit;margin-top:10px;letter-spacing:.04em;min-width:108px;text-align:center}.bombcase.safe{background:linear-gradient(145deg,#194e47,#133737);border-color:#44d9a8}.bombcase.safe .bomb-signal{color:#baffda;background:#145d48;border-color:#49ecb5}.bombcase.blast{background:radial-gradient(circle,#ffb24e,#e44b34 55%,#5b1929);border-color:#ffae67;animation:shake .5s ease-in-out}.bombcase.blast .bomb-graphic{animation:boom .62s ease-out both}.bombcase.blast .bomb-signal{background:#ffcf65;color:#542414;border-color:#fff9b3}.flame{position:absolute;z-index:1;inset:0;pointer-events:none;display:flex;justify-content:center;align-items:center;font-size:clamp(70px,12vw,130px);animation:explode .8s ease-out both}.timer{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:15px 0}.timer strong{font:700 26px Kanit;color:#ffe59c}.timer.warn strong{color:#ff8282}.timer-track{height:10px;border-radius:99px;background:#294156;overflow:hidden}.timer-fill{height:100%;background:linear-gradient(90deg,#50edc3,#ffe083);width:100%;transition:width .2s}.timer-fill.low{background:linear-gradient(90deg,#fa6674,#ffbe58)}.mission-list{margin-top:18px;display:grid;gap:8px}.mission{padding:10px 11px;background:#193149;border-radius:11px;border:1px solid #365774;display:flex;align-items:center;gap:10px;font-size:12px}.mission .icon{font-size:23px}.mission.done{border-color:#36bf96;background:#153b37}.mission.active{border-color:#ffce78}.log{max-height:175px;overflow:auto;background:#0b1b2d;padding:10px;border-radius:10px;font-size:12px;color:#bed2e4;line-height:1.8}.menu{margin:16px 0 0;background:#12283d;border:1px solid #375976;border-radius:20px;padding:21px;display:grid;gap:16px}.menu h2{font-size:24px}.menu p{color:#c7d9e6;line-height:1.8;margin:5px 0}.mode{display:flex;gap:10px;flex-wrap:wrap}.mode button{border-radius:12px;background:#25415b;color:#eaf7ff;border:2px solid transparent;padding:12px 16px}.mode button.selected{border-color:#55e4bb;background:#204e50}.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#041021dc;z-index:50;display:grid;place-items:center;padding:20px}.modal{border-radius:23px;max-width:520px;width:100%;background:linear-gradient(140deg,#193b50,#122238);border:2px solid #5a9fb0;text-align:center;padding:30px 22px;box-shadow:0 30px 100px #000b}.modal h2{font-size:clamp(26px,5vw,38px)}.modal p{line-height:1.8;color:#d1e4ef}.modal .effect{font-size:90px;animation:pop .65s}.modal.explosion{background:radial-gradient(circle at 50% 10%,#8e3a28,#2c1f35 70%);border-color:#ffac69}.modal.complete{background:radial-gradient(circle at 50% 10%,#146450,#122938 75%);border-color:#65ffbd}@keyframes shake{0%,100%{transform:translateX(0)}15%,45%,75%{transform:translateX(-8px)}30%,60%,90%{transform:translateX(8px)}}@keyframes boom{0%{transform:scale(.85)}55%{transform:scale(1.2) rotate(15deg)}100%{transform:scale(.8);opacity:.1}}@keyframes explode{0%{opacity:0;transform:scale(.1)}45%{opacity:1;transform:scale(1.8)}100%{opacity:0;transform:scale(2.5)}}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}@media(max-width:780px){.shell{grid-template-columns:1fr}.hero{padding:18px}.circuit-box{min-height:230px}.site{padding:10px}.panel{padding:12px}}@media(max-width:470px){.answers{grid-template-columns:1fr}.circuit-box{min-height:210px}.bombcase{height:200px}.topbar{align-items:start}}
+
+/* ===== Integrated circuit + bomb game design ===== */
+.site{max-width:1250px}.hero{border:1px solid #416787;background:linear-gradient(105deg,#0b2844 0%,#202a48 55%,#562634 100%);padding:18px 24px}.hero h1{color:#ffe07a;text-shadow:0 3px 14px #ff4b5535}.game-panel{margin-top:16px}.below{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.below-panel{padding:14px}.below-panel h3{font-size:18px}.below .mission-list{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr)}.below .log{margin-top:10px}.integrated-scene{margin-top:13px;display:block;min-height:unset;aspect-ratio:1100/475;position:relative;border:2px solid #376f9b;background:radial-gradient(ellipse at 75% 44%,#392338 0,transparent 45%),linear-gradient(135deg,#0a192b,#0d2540 48%,#0a1c30);box-shadow:inset 0 0 65px #0007,0 10px 35px #0005}.integrated-scene:before{background-size:24px 24px}.scene-art{position:absolute;inset:0;display:flex;align-items:stretch;z-index:1}.scene-art svg{width:100%;height:100%;max-height:none;display:block}.scene-art svg .wire{stroke:#4cf6ff;stroke-width:5;filter:drop-shadow(0 0 5px #04e5ff);stroke-linecap:round}.scene-art svg .res{fill:#162d49;stroke:#ffde62;stroke-width:3}.scene-art svg .rlabel{fill:#fff0bc;font-size:16px}.scene-art svg .terminal{fill:#59e9f9;stroke:#efffff}.scene-art svg .bomb-outline{fill:url(#bombRed);stroke:#ff7984;stroke-width:6}.scene-art svg .bomb-casing{fill:#821f30;stroke:#f76b77;stroke-width:4}.scene-art svg .screw{fill:#f9a0a1;stroke:#601622;stroke-width:4}.scene-art svg .digit{font-family:monospace;font-weight:900;fill:#ff5d67;font-size:53px;letter-spacing:1px;filter:drop-shadow(0 0 9px #ff3644)}.scene-art svg .armed{font-family:Kanit,Arial,sans-serif;font-weight:800;fill:#ff5e65;font-size:28px;letter-spacing:3px}.scene-art svg .alarm{animation:alarmPulse .65s alternate infinite}.scene-art svg .hazard{fill:#ffc946}.scene-art svg .spark-wire{stroke-dasharray:12 18;animation:flowPower 2s linear infinite;stroke:#d5fdff;stroke-width:2;opacity:.65}.scene-corner{position:absolute;right:12px;top:10px;z-index:3;color:#83bbd2;font-size:10px;letter-spacing:2px}.integrated-scene.safe{border-color:#35e9b6;box-shadow:inset 0 0 65px #17cc9a30,0 0 24px #16b89b44}.integrated-scene.safe .wire{stroke:#6cf4a5;filter:drop-shadow(0 0 6px #8dff9f)}.integrated-scene.safe svg .armed,.integrated-scene.safe svg .digit{fill:#6ffab8;filter:drop-shadow(0 0 6px #39ce9a)}.integrated-scene.blast{animation:shake .5s ease-out;border-color:#ffc06d;filter:saturate(1.3)}.scene-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}.integrated-scene.blast .scene-flash{background:radial-gradient(circle at 78% 54%,#fff0b4 0,#ff9d27 18%,#ef3c37 40%,transparent 72%);animation:flashBlast .9s ease-out forwards}.integrated-scene.blast .scene-art{filter:brightness(1.4)}.scene-flash:after{content:'💥 BOOM!';position:absolute;left:51%;top:38%;font:900 clamp(35px,7vw,98px) Kanit,sans-serif;color:#fff1ad;text-shadow:0 8px #8b2416,0 0 35px #ff4f1c;transform:rotate(-8deg) scale(.2);opacity:0}.integrated-scene.blast .scene-flash:after{animation:boomText .8s ease-out forwards}@keyframes flashBlast{0%{opacity:0}22%{opacity:1}100%{opacity:0}}@keyframes boomText{10%{opacity:0;transform:scale(.2) rotate(-10deg)}45%{opacity:1;transform:scale(1.25) rotate(-8deg)}100%{opacity:0;transform:scale(1.5) rotate(5deg)}}@keyframes alarmPulse{to{opacity:.38}}@keyframes flowPower{to{stroke-dashoffset:-90}}.timer{margin:11px 0 8px}.question{margin:16px 0 10px}.meter b{font-size:22px}.answer{font-size:19px;min-height:62px}.btn.primary{background:linear-gradient(110deg,#24d7be,#37b2e9)}.menu{margin-top:16px}.footer-note{font-size:11px;color:#9bb5cb;margin-top:15px}@media(max-width:780px){.integrated-scene{aspect-ratio:1100/550}.below{grid-template-columns:1fr}.below .mission-list{grid-template-columns:1fr}.hero h1{font-size:29px}}@media(max-width:500px){.integrated-scene{aspect-ratio:1100/680}.integrated-scene .scene-corner{font-size:8px}.scene-art svg .digit{font-size:50px}.hero h1{font-size:27px}.hero{padding:15px}.question{font-size:20px}}
+</style>
+</head>
+<body><div class="site">
+<div class="topbar"><span class="brand">⚡ JTBrainLab / CIRCUIT RESCUE</span><a class="home" href="../index.html">⌂ กลับคลังเกม</a></div>
+<header class="hero"><small>PHYSICS CHALLENGE · RESISTOR NETWORK</small><h1>⚡ ภารกิจกู้วงจรไฟฟ้า</h1><p>ระบบจำลองแจ้งเตือน! วิเคราะห์วงจรแล้วหาค่าความต้านทานรวมให้ถูกต้องเพื่อหยุดอุปกรณ์นับถอยหลัง ก่อนระบบจำลองจะทำงาน 💥</p></header>
+<section id="menu" class="menu"><h2>🛠️ เลือกโหมดก่อนเริ่มภารกิจ</h2><p>มี 15 ภารกิจ ไล่จากตัวต้านทานต่ออนุกรม → ขนาน → วงจรผสม • สุ่มวงจรใหม่ทุกครั้ง<br>ตอบถูกจะปลดล็อกภารกิจถัดไป • ตอบผิดหรือหมดเวลา = GAME OVER ต้องกลับไปเริ่มด่าน 1 • โจทย์และตัวเลขสุ่มใหม่ทุกครั้ง</p><div class="mode"><button data-mode="timed" class="selected">⏱️ โหมดท้าทาย (จับเวลา)</button><button data-mode="classroom">🏫 โหมดห้องเรียน (ไม่จับเวลา)</button></div><button id="startBtn" class="btn primary" style="max-width:340px;font-size:18px">▶ เริ่มภารกิจกู้วงจร</button><p style="font-size:12px">ภาพและระบบทั้งหมดเป็นเกมจำลองทางการศึกษา ไม่เกี่ยวกับอุปกรณ์จริง</p></section>
+<section id="game" class="hidden">
+  <div class="panel game-panel">
+    <div class="meters"><div class="meter"><b id="stageMeter">01/15</b><small>ภารกิจ</small></div><div class="meter"><b id="scoreMeter">0</b><small>คะแนน</small></div><div class="meter"><b id="mistakeMeter">0</b><small>พลาด (จบทันที)</small></div></div>
+    <div class="progress-track"><div class="progress-bar" id="progress"></div></div>
+    <div class="circuit-title" style="margin-top:15px"><h2>🔌 <span id="stageTitle">กำลังโหลด...</span></h2><span class="stage-badge" id="groupBadge">อนุกรม</span></div>
+    <div id="bomb" class="circuit-box integrated-scene"><div id="schematic" class="scene-art"></div><div class="scene-flash" id="sceneFlash" aria-hidden="true"></div><span class="scene-corner">SIMULATION · JTBrainLab</span></div>
+    <div class="timer" id="timerRow"><span>⏳ เวลาที่เหลือในการกู้ระบบ</span><strong id="timerText">01:15</strong></div>
+    <div class="timer-track" id="timerTrack"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="question" id="prompt">จงหาค่าความต้านทานรวมของวงจร</div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="controls"><button id="nextBtn" class="btn primary hidden">ปลดล็อกภารกิจถัดไป →</button><button id="restartBtn" class="btn">↻ เริ่มใหม่</button></div>
+  </div>
+  <div class="below"><div class="panel below-panel"><h3>🎯 ระดับภารกิจ</h3><div class="mission-list"><div class="mission done" id="m1"><span class="icon">🟢</span><span>ด่าน 1–5: วงจรอนุกรม</span></div><div class="mission" id="m2"><span class="icon">🟠</span><span>ด่าน 6–10: วงจรขนาน</span></div><div class="mission" id="m3"><span class="icon">🔴</span><span>ด่าน 11–15: วงจรผสม</span></div></div></div><div class="panel below-panel"><h3>📋 บันทึกภารกิจ</h3><div id="log" class="log">กำลังรอเริ่มภารกิจ...</div></div></div>
+</section>
+</div>
+<div id="overlay" class="overlay hidden"><div class="modal" id="modal"><div id="modalEffect" class="effect">💥</div><h2 id="modalTitle">ระบบทำงาน!</h2><p id="modalText">ลองใหม่ได้เลย</p><button id="modalBtn" class="btn primary">ลองอีกครั้ง ↻</button></div></div>
+<script>
+'use strict';
+const R=(name,value)=>({type:'r',name,value});
+const S=(...children)=>({type:'s',children});
+const P=(...children)=>({type:'p',children});
+const LEVELS=[
+ {label:'เริ่มต้น: อนุกรม 2 ตัว',kind:'อนุกรม',n:S(R('R1',2),R('R2',3)),tip:'อนุกรม: Rรวม = R1 + R2'},
+ {label:'อนุกรม 3 ตัว',kind:'อนุกรม',n:S(R('R1',4),R('R2',5),R('R3',3)),tip:'บวกค่าความต้านทานทุกตัว'},
+ {label:'อนุกรม 2 ตัว',kind:'อนุกรม',n:S(R('R1',8),R('R2',12)),tip:'การต่ออนุกรมทำให้ Rรวมมากกว่าค่าแต่ละตัว'},
+ {label:'อนุกรม 4 ตัว',kind:'อนุกรม',n:S(R('R1',3),R('R2',7),R('R3',2),R('R4',8)),tip:'รวมค่าตัวต้านทานทุกตัว'},
+ {label:'ภารกิจอนุกรมขั้นสุดท้าย',kind:'อนุกรม',n:S(R('R1',6),R('R2',9),R('R3',15)),tip:'Rรวม = 6 + 9 + 15'},
+ {label:'ขนาน 2 ตัว เท่ากัน',kind:'ขนาน',n:P(R('R1',6),R('R2',6)),tip:'ขนานสองตัวเท่ากัน: Rรวม = R/2'},
+ {label:'ขนาน 2 ตัว',kind:'ขนาน',n:P(R('R1',6),R('R2',3)),tip:'ขนานสองตัว: Rรวม = (R1 × R2)/(R1 + R2)'},
+ {label:'ขนาน 2 ตัว',kind:'ขนาน',n:P(R('R1',12),R('R2',4)),tip:'ขนานสองตัว: คูณแล้วหารด้วยผลบวก'},
+ {label:'ขนาน 3 ตัว เท่ากัน',kind:'ขนาน',n:P(R('R1',9),R('R2',9),R('R3',9)),tip:'ขนานสามตัวเท่ากัน: Rรวม = R/3'},
+ {label:'ขนาน 3 ตัว',kind:'ขนาน',n:P(R('R1',6),R('R2',3),R('R3',2)),tip:'1/Rรวม = 1/6 + 1/3 + 1/2'},
+ {label:'ผสม: ขนานก่อน แล้วอนุกรม',kind:'วงจรผสม',n:S(P(R('R1',6),R('R2',3)),R('R3',4)),tip:'หาค่าคู่ขนาน R1 ∥ R2 แล้วบวก R3'},
+ {label:'ผสม: อนุกรมในแขนงขนาน',kind:'วงจรผสม',n:P(S(R('R1',4),R('R2',8)),R('R3',6)),tip:'รวม R1 + R2 ก่อน แล้วนำไปขนานกับ R3'},
+ {label:'ผสม: อนุกรมคร่อมวงจรขนาน',kind:'วงจรผสม',n:S(R('R1',5),P(R('R2',12),R('R3',6)),R('R4',3)),tip:'ยุบ R2 ∥ R3 ก่อน แล้วบวก R1 และ R4'},
+ {label:'ผสม: สองแขนงสองตัว',kind:'วงจรผสม',n:P(S(R('R1',2),R('R2',4)),S(R('R3',3),R('R4',3))),tip:'แต่ละแขนงเป็นอนุกรม แล้วนำผลสองแขนงมาขนาน'},
+ {label:'บอสใหญ่: วงจรผสมหลายชั้น',kind:'วงจรผสม',n:S(P(S(R('R1',4),R('R2',8)),R('R3',6)),P(R('R4',6),R('R5',3))),tip:'ฝั่งซ้าย: (4+8) ∥ 6; ฝั่งขวา: 6 ∥ 3; แล้วบวกผลทั้งสอง'}
+];
+// New values and shuffled answers every time a mission is opened.
+// Store recent signatures to reduce repetition, even after restarting the browser.
+const RECENT_KEY='jtbrainlab_circuit_recent_v3';
+let seen=[];
+try { seen=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]'); if(!Array.isArray(seen))seen=[]; }catch{seen=[];}
+let activeLevel=null;
+function randint(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function mapResistors(node,fn){
+  if(node.type==='r')return R(node.name,fn(node.value));
+  return {type:node.type,children:node.children.map(ch=>mapResistors(ch,fn))};
+}
+function signature(node){return node.type==='r'?node.value+'':node.type+'('+node.children.map(signature).join(',')+')';}
+function makeQuestion(index){
+  const template=LEVELS[index];
+  let selected=null;
+  for(let attempt=0;attempt<400;attempt++){
+    // Some attempts use an overall multiplier, giving mathematically clean parallel results.
+    // Others use individually randomized resistors, accepted only if the answer is
+    // a classroom-friendly decimal with no more than two decimal places.
+    const scale=randint(1,index<5?4:index<10?8:10);
+    let node;
+    if(attempt%3===0){
+      node=mapResistors(template.n,v=>v*scale);
+    }else{
+      node=mapResistors(template.n,_=>randint(1,index<5?12:index<10?20:24));
+    }
+    const result=calc(node);
+    if(!Number.isFinite(result)||result<=0||result>200||
+       Math.abs(result*100-Math.round(result*100))>1e-7)continue;
+    const key=signature(node);
+    if(seen.includes(key))continue;
+    selected={...template,n:node};
+    seen.push(key);
+    if(seen.length>600)seen=seen.slice(-600);
+    try{localStorage.setItem(RECENT_KEY,JSON.stringify(seen));}catch{}
+    break;
+  }
+  // Highly unlikely fallback if all candidates have been seen.
+  if(!selected){
+    const factor=randint(13,60);
+    selected={...template,n:mapResistors(template.n,v=>v*factor)};
+  }
+  return selected;
+}
+function calc(n){if(n.type==='r')return n.value;const a=n.children.map(calc);return n.type==='s'?a.reduce((v,x)=>v+x,0):1/a.reduce((v,x)=>v+1/x,0)}
+function fmt(v){return Number(v.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3})}
+function formula(n){if(n.type==='r')return String(n.value);return n.type==='s'?'('+n.children.map(formula).join(' + ')+')':'('+n.children.map(formula).join(' ∥ ')+')'}
+// Vector diagrams use simple abstract resistor networks, not a physical device wiring guide.
+const BASE_H=92,BASE_W=114,GAP=22;
+function dims(n){if(n.type==='r')return {w:BASE_W,h:BASE_H};const a=n.children.map(dims);if(n.type==='s')return {w:a.reduce((t,x)=>t+x.w,0)+GAP*(a.length-1),h:Math.max(...a.map(x=>x.h))};return {w:Math.max(...a.map(x=>x.w))+92,h:a.reduce((t,x)=>t+x.h,0)+14*(a.length-1)};}
+function drawNode(n,x,y){const d=dims(n);let svg='';if(n.type==='r'){const cy=y+d.h/2;svg+=`<path class="wire" d="M${x} ${cy} H${x+25} M${x+89} ${cy} H${x+d.w}"/><rect class="res" x="${x+25}" y="${cy-18}" width="64" height="36"/><text class="rlabel" text-anchor="middle" x="${x+57}" y="${cy-24}">${n.name}</text><text class="rlabel" text-anchor="middle" x="${x+57}" y="${cy+5}">${n.value} Ω</text>`;return svg;}
+if(n.type==='s'){let xx=x;const cy=y+d.h/2;n.children.forEach((ch,i)=>{const q=dims(ch);const yy=y+(d.h-q.h)/2;if(i>0)svg+=`<path class="wire" d="M${xx-GAP} ${cy} H${xx}"/>`;svg+=drawNode(ch,xx,yy);xx+=q.w+GAP});return svg;}
+const midW=d.w-92,xx=x+46,fromY=y+d.h/2,step=14;const ds=n.children.map(dims);let yy=y;svg+=`<path class="wire" d="M${x} ${fromY} H${xx} M${xx+midW} ${fromY} H${x+d.w} M${xx} ${y+ds[0].h/2} V${y+d.h-ds[ds.length-1].h/2} M${xx+midW} ${y+ds[0].h/2} V${y+d.h-ds[ds.length-1].h/2}"/>`;n.children.forEach((ch,i)=>{const c=dims(ch),cy=yy+c.h/2;svg+=`<path class="wire" d="M${xx} ${cy} H${xx+(midW-c.w)/2} M${xx+(midW+c.w)/2} ${cy} H${xx+midW}"/>`;svg+=drawNode(ch,xx+(midW-c.w)/2,yy);svg+=`<circle class="terminal" cx="${xx}" cy="${cy}" r="4"/><circle class="terminal" cx="${xx+midW}" cy="${cy}" r="4"/>`;yy+=c.h+step;});return svg;}
+function diagram(n){
+  const d=dims(n),center=224;
+  const scale=Math.min(1.24,540/d.w,260/d.h);
+  const left=112,drawW=d.w*scale,top=center-d.h*scale/2;
+  const x2=left+drawW;
+  // Dynamic resistor schematic is one electrically continuous illustration with the timer prop.
+  return `<svg viewBox="0 0 1100 475" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="วงจรตัวต้านทานต่อเข้ากับอุปกรณ์นับถอยหลังสีแดงในภาพเดียวกัน">
+  <defs>
+    <linearGradient id="bombRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5c6b"/><stop offset=".5" stop-color="#c72b43"/><stop offset="1" stop-color="#6d142a"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51677e"/><stop offset=".5" stop-color="#192b40"/><stop offset="1" stop-color="#43546b"/></linearGradient>
+    <filter id="redGlow"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <!-- Continuous loop: the network is in series with the fictional timer-prop, not a separate panel -->
+  <path class="wire" d="M70 175 V${center} H${left} M${x2} ${center} H757 M757 340 V407 H70 V298"/>
+  <path class="spark-wire" d="M70 175 V${center} H${left} M${x2} ${center} H757 M757 340 V407 H70 V298" fill="none"/>
+  <g transform="translate(${left} ${top}) scale(${scale})">${drawNode(n,0,0)}</g>
+  <!-- Stylized source with no real-world wiring specifics -->
+  <g><rect x="34" y="169" width="78" height="133" rx="12" fill="url(#metal)" stroke="#8fd4e0" stroke-width="4"/>
+    <rect x="47" y="187" width="52" height="70" rx="6" fill="#0b1b2e"/>
+    <text x="73" y="228" fill="#ffe46c" font-size="48" text-anchor="middle">⚡</text>
+    <text x="73" y="169" fill="#9bf7fd" text-anchor="middle" font-weight="800" font-size="24">+</text>
+    <text x="73" y="326" fill="#9bf7fd" text-anchor="middle" font-weight="800" font-size="24">−</text>
+    <text x="73" y="284" fill="#bad7e6" text-anchor="middle" font-size="13">SOURCE</text>
+  </g>
+  <!-- Alarm glow and detonator prop; entirely fictional educational artwork -->
+  <ellipse cx="891" cy="253" rx="174" ry="170" fill="#f72c4740" filter="url(#redGlow)"/>
+  <g><rect x="784" y="114" width="218" height="272" rx="33" class="bomb-outline"/>
+    <rect x="814" y="91" width="45" height="296" rx="14" class="bomb-casing"/>
+    <rect x="930" y="91" width="45" height="296" rx="14" class="bomb-casing"/>
+    <rect x="808" y="124" width="183" height="244" rx="21" fill="url(#bombRed)" stroke="#ff9ca1" stroke-width="4"/>
+    <path d="M861 105 L870 70 Q891 48 911 72 L923 105" fill="#af2935" stroke="#ff8b8a" stroke-width="5"/>
+    <rect x="866" y="39" width="53" height="54" rx="16" fill="#e43e46" stroke="#ffb2a6" stroke-width="5"/>
+    <ellipse class="alarm" cx="891" cy="57" rx="30" ry="34" fill="#ffb94f" opacity=".7" filter="url(#redGlow)"/>
+    <circle class="alarm" cx="891" cy="56" r="13" fill="#fff1a8"/>
+    <path d="M803 310 H997 L987 339 H813 Z" fill="#1c2334"/>
+    ${Array.from({length:10},(_,i)=>`<path d="M${805+i*19} 310 l9 0 -19 29 -9 0 Z" fill="#ffd04e"/>`).join('')}
+    <rect x="813" y="158" width="179" height="91" rx="14" fill="#100f1d" stroke="#ffa3a2" stroke-width="6"/>
+    <rect x="825" y="169" width="155" height="66" rx="6" fill="#210912"/>
+    <text class="digit" id="bombClock" text-anchor="middle" x="901" y="222">01:15</text>
+    <rect x="819" y="265" width="171" height="51" rx="9" fill="#2a0714" stroke="#ff8c70" stroke-width="4"/>
+    <text class="armed" id="bombSignal" text-anchor="middle" x="905" y="301">ARMED</text>
+    <circle cx="822" cy="141" r="8" class="screw"/><circle cx="979" cy="141" r="8" class="screw"/>
+    <circle cx="823" cy="351" r="8" class="screw"/><circle cx="976" cy="351" r="8" class="screw"/>
+    <text x="905" y="140" fill="#ffe1b5" text-anchor="middle" font-size="25">⚠</text>
+  </g>
+  <text x="550" y="457" font-weight="800" font-size="16" text-anchor="middle" fill="#b7d4e8">จงหาความต้านทานรวม R ของเครือข่ายตัวต้านทานที่เชื่อมต่อกับอุปกรณ์จำลอง</text>
+  </svg>`;
+}
+let current=0,score=0,errors=0,mode='timed',remaining=90,deadline=0,timer=null,locked=false,history=[],overlayAction=null,session=false;
+const $=id=>document.getElementById(id);const letters=['ก','ข','ค','ง'];
+function choices(answer){
+  const correct=Number(answer.toFixed(2)), vals=[correct];
+  // Distractors vary too; do not always put the answer in the same position.
+  for(let count=0;vals.length<4&&count<100;count++){
+    const offset=randint(1,Math.max(5,Math.ceil(correct*.7)));
+    const sign=Math.random()<.5?-1:1;
+    const candidate=Number((correct+sign*offset*(Math.random()<.22?.5:1)).toFixed(2));
+    if(candidate>0&&!vals.some(x=>Math.abs(x-candidate)<.001))vals.push(candidate);
+  }
+  for(let j=1;vals.length<4;j++)vals.push(correct+j*2);
+  for(let i=vals.length-1;i>0;i--){const j=randint(0,i);[vals[i],vals[j]]=[vals[j],vals[i]];}
+  return {values:vals,answerIndex:vals.indexOf(correct)};
+}
+function log(msg){history.unshift(msg);$('log').innerHTML=history.slice(0,8).map(x=>`<div>• ${x}</div>`).join('')}
+function playSound(type){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),g=ctx.createGain();osc.connect(g);g.connect(ctx.destination);osc.type=type==='good'?'sine':'sawtooth';osc.frequency.setValueAtTime(type==='good'?660:180,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(type==='good'?990:55,ctx.currentTime+.24);g.gain.setValueAtTime(.065,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);osc.start();osc.stop(ctx.currentTime+.29);setTimeout(()=>ctx.close(),450)}catch{}}
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function beginTimer(){stopTimer();if(mode==='classroom'){$('timerText').textContent='ไม่จำกัดเวลา';$('bombClock').textContent='--:--';$('timerTrack').style.visibility='hidden';$('timerRow').classList.remove('warn');return}remaining=current<5?75:current<10?95:120;deadline=performance.now()+remaining*1000;$('timerTrack').style.visibility='visible';updateTimer();timer=setInterval(()=>{remaining=Math.max(0,(deadline-performance.now())/1000);updateTimer();if(remaining<=0){stopTimer();explode(-1)}},150)}
+function updateTimer(){const mm=Math.floor(remaining/60),ss=Math.ceil(remaining%60);$('timerText').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');$('bombClock').textContent=$('timerText').textContent;$('timerFill').style.width=(100*remaining/(current<5?75:current<10?95:120))+'%';$('timerFill').classList.toggle('low',remaining<20);$('timerRow').classList.toggle('warn',remaining<20)}
+function showStage(){locked=false;session=true;const lv=makeQuestion(current),value=calc(lv.n);activeLevel=lv;$('menu').classList.add('hidden');$('game').classList.remove('hidden');$('stageMeter').textContent=String(current+1).padStart(2,'0')+'/15';$('scoreMeter').textContent=score;$('mistakeMeter').textContent=errors;$('progress').style.width=(100*current/LEVELS.length)+'%';$('stageTitle').textContent=lv.label;$('groupBadge').textContent=lv.kind;$('schematic').innerHTML=diagram(lv.n);$('prompt').textContent='กู้ระบบจำลอง! ความต้านทานรวม R ของวงจรนี้มีค่าเท่าใด?';const c=choices(value);$('answers').innerHTML=c.values.map((v,i)=>`<button type="button" class="answer" data-index="${i}"><span class="letter">${letters[i]}</span><span>${fmt(v)} Ω</span></button>`).join('');$('answers').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selectAnswer(Number(b.dataset.index),c.answerIndex,value)));$('feedback').className='feedback hidden';$('nextBtn').classList.add('hidden');$('bomb').className='bombcase';$('bombSignal').textContent='ARMED';$('bombClock').textContent='01:15';$('m1').className='mission '+(current<5?'active':'done');$('m2').className='mission '+(current>=5&&current<10?'active':current>=10?'done':'');$('m3').className='mission '+(current>=10?'active':'');beginTimer()}
+function selectAnswer(index,answerIndex,value){if(locked)return;locked=true;stopTimer();const btns=[...$('answers').querySelectorAll('.answer')];btns.forEach(b=>b.disabled=true);if(index===answerIndex){btns[index].classList.add('correct');score+=100+(mode==='timed'?Math.round(remaining):0);$('scoreMeter').textContent=score;$('bomb').classList.add('safe');$('bombSignal').textContent='SAFE';$('bombClock').textContent='SAFE';$('feedback').className='feedback good';$('feedback').innerHTML=`<strong>✅ ปลดระบบจำลองสำเร็จ!</strong><div>คำตอบคือ <b>${fmt(value)} Ω</b></div><div>แนวคิด: ${activeLevel.tip}</div>`;playSound('good');log('✅ ด่าน '+(current+1)+' ผ่านแล้ว — '+fmt(value)+' Ω');$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=current===LEVELS.length-1?'🏆 จบภารกิจทั้งหมด':'ปลดล็อกภารกิจถัดไป →';}else{btns[index].classList.add('wrong');errors++;$('mistakeMeter').textContent=errors;explode(index,value)}}
+function showOverlay(kind,title,message,buttonText,cb){$('overlay').classList.remove('hidden');$('modal').className='modal '+kind;$('modalEffect').textContent=kind==='complete'?'🏆':'💥';$('modalTitle').textContent=title;$('modalText').textContent=message;$('modalBtn').textContent=buttonText;overlayAction=cb}
+function explode(index,value){if(index===-1){if(locked)return;locked=true;errors++;$('mistakeMeter').textContent=errors;$('answers').querySelectorAll('button').forEach(b=>b.disabled=true)}stopTimer();$('bomb').className='bombcase blast';$('bombSignal').textContent='BOOM!';$('bombClock').textContent='00:00';playSound('bad');$('feedback').className='feedback bad';$('feedback').innerHTML='<strong>💥 GAME OVER!</strong><div>ระบบจำลองทำงานแล้ว! ต้องเริ่มภารกิจใหม่ตั้งแต่ด่าน 1 และจะได้รับโจทย์ชุดใหม่</div>';log('💥 GAME OVER ด่าน '+(current+1)+' ('+(index===-1?'หมดเวลา':'ตอบผิด')+')');const stageFailed=current+1,points=score;setTimeout(()=>showOverlay('explosion','💥 GAME OVER!','พลาดที่ด่าน '+stageFailed+' / 15 • คะแนน '+points.toLocaleString()+' • ต้องเริ่มใหม่ตั้งแต่ด่าน 1 พร้อมโจทย์สุ่มชุดใหม่','🔄 เริ่มเกมใหม่ตั้งแต่ด่าน 1',()=>restart(true)),700)}
+$('nextBtn').onclick=()=>{if(current===LEVELS.length-1){stopTimer();showOverlay('complete','ภารกิจกู้วงจรสำเร็จ! 🎉',`ผ่านครบ 15 ด่าน • คะแนนรวม ${score.toLocaleString()} • พลาด ${errors} ครั้ง`,'🎮 เล่นใหม่ทั้งหมด',()=>restart(true));return}current++;showStage()};
+function restart(start){stopTimer();current=0;score=0;errors=0;history=[];$('log').textContent='เตรียมเริ่มภารกิจ...';$('overlay').classList.add('hidden');if(start){showStage()}else{$('game').classList.add('hidden');$('menu').classList.remove('hidden')}}
+$('restartBtn').onclick=()=>{if(confirm('เริ่มเกมใหม่ตั้งแต่ด่าน 1 ใช่ไหม?'))restart(false)};
+$('modalBtn').onclick=()=>{const fn=overlayAction;$('overlay').classList.add('hidden');if(fn)fn()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');mode=b.dataset.mode});
+$('startBtn').onclick=()=>{try{showStage()}catch(e){console.error(e);alert('เกิดปัญหาโหลดเกม: '+e.message)}};
+</script>
+</body></html>
