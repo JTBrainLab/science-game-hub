@@ -11,7 +11,33 @@
 <div class="wrap">
  <div class="topbar"><span class="brand">⚛ JTBrainLab · NUCLEAR MISSION</span><a class="home" href="../index.html">⌂ กลับคลังเกม</a></div>
  <div class="heading"><div><div class="label">CLASSROOM CHALLENGE / ฟิสิกส์นิวเคลียร์ ม.6</div><h1>💣 ภารกิจปลดชนวนนิวเคลียร์</h1><p>ดุลสมการนิวเคลียร์ให้ถูกต้อง แล้วเลือกตัดสายคำตอบเพื่อหยุดระเบิดจำลอง!</p></div><div class="chips"><span class="chip" id="modeChip">⏱ โหมดจับเวลา</span><span class="chip">🧩 15 ด่าน</span><span class="chip">🎯 สุ่มโจทย์ใหม่</span></div></div>
- <div class="layout integrated-layout">
+ 
+<section id="welcome" class="panel" style="max-width:1100px;margin:0 auto 20px">
+  <h2>🛠️ เลือกโหมดก่อนเริ่มภารกิจ</h2>
+  <p>
+    มี 15 ด่าน ฝึกดุลสมการนิวเคลียร์จากง่ายไปยาก
+    ตอบถูก = ปลดระบบสำเร็จ
+    ตอบผิดหรือหมดเวลา = GAME OVER!
+  </p>
+
+  <div class="controls" style="justify-content:flex-start">
+    <button class="btn secondary" id="timedMode">
+      ⏱️ โหมดท้าทาย (จับเวลา)
+    </button>
+    <button class="btn secondary" id="untimedMode">
+      🏫 โหมดห้องเรียน (ไม่จับเวลา)
+    </button>
+  </div>
+
+  <p id="chosenMode" style="margin-top:15px">
+    โหมดที่เลือก: จับเวลา
+  </p>
+
+  <button class="btn" id="startMission">
+    ▶ เริ่มภารกิจปลดชนวนนิวเคลียร์
+  </button>
+</section>
+<div class="layout integrated-layout hidden" id="gameplay">
   <section class="panel mission-panel">
    <div class="panelhead"><h2>☢️ ห้องควบคุมปลดระบบจำลอง</h2><span class="stagepill" id="stageLabel">ด่าน 1 / 15</span></div>
    <div class="questionbox"><div class="question-header"><span>📡 โจทย์ดุลสมการนิวเคลียร์</span><span class="stagepill" id="difficulty">ระดับเริ่มต้น</span></div><div class="qintro" id="qintro">จงเลือกสัญลักษณ์นิวเคลียร์ที่หายไป</div><div class="equation" id="equation"></div><div class="help" id="qhelp">เลขมวล (A) และเลขอะตอม (Z) ต้องสมดุลทั้งสองข้าง</div></div>
@@ -125,5 +151,34 @@ function revealModal(good,title,msg,expl,button){$('modalcard').className='modal
 function choose(index){if(phase!=='playing')return;const o=question.options[index],good=o.key===question.correct;phase='animating';stopClock();const buttons=[...$('wires').children];buttons.forEach(b=>b.disabled=true);buttons[index].classList.add('cut',good?'correct':'wrong');snipWire(index);let fx=document.createElement('span');fx.className='spark';fx.textContent='⚡';buttons[index].appendChild(fx);transition=setTimeout(()=>{if(good){phase='success';$('bombstage').classList.add('safed');$('safe').classList.remove('hidden');$('timer').classList.add('safe');$('statusText').textContent='✓ ปลดระบบสำเร็จ! เวลาหยุดแล้ว';$('statusText').style.color='#73efaa';$('progress').style.width=(stage/TOTAL*100)+'%';revealModal(true,stage===TOTAL?'🏆 ภารกิจสำเร็จทั้งหมด!':'✅ ตัดสายถูกต้อง!',stage===TOTAL?'คุณปลดระบบจำลองได้ครบ 15 ด่าน!':'ระบบจำลองหยุดทำงาน เหลือเวลา '+(mode==='timed'?clockText(remaining):'ไม่จำกัด'),question.explain,stage===TOTAL?'win':'next')}else fail('ตัดสายผิด! ระบบจำลองทำงาน')},1150)}
 function fail(reason){if(phase==='over')return;stopClock();phase='over';$('statusText').textContent='✖ GAME OVER — เริ่มต้นใหม่ที่ด่าน 1';$('statusText').style.color='#ff8a8a';$('bombstage').classList.add('exploded');$('boom').classList.remove('hidden');[...$('wires').children].forEach(b=>b.disabled=true);transition=setTimeout(()=>revealModal(false,'💥 GAME OVER!',reason+' · คุณไปถึงด่าน '+stage+' / '+TOTAL,'คำตอบที่ถูกต้องและหลักการคำนวณ: '+question.explain+'<br><b>กติกา:</b> ต้องกลับไปเริ่มด่าน 1 พร้อมสุ่มโจทย์ใหม่','restart'),950)}
 function reset(){stopClock();run++;stage=1;used=new Set();showStage()}
-$('nextBtn').addEventListener('click',()=>{if(phase!=='success')return;stage++;showStage()});$('replayBtn').addEventListener('click',reset);$('restart').addEventListener('click',()=>{if(confirm('เริ่มภารกิจใหม่จากด่าน 1 และสุ่มโจทย์ใหม่ใช่ไหม?'))reset()});$('mode').addEventListener('change',e=>{mode=e.target.value;$('modeChip').textContent=mode==='timed'?'⏱ โหมดจับเวลา':'♾️ โหมดไม่จับเวลา';reset()});reset();
+$('nextBtn').addEventListener('click',()=>{if(phase!=='success')return;stage++;showStage()});$('replayBtn').addEventListener('click',reset);$('restart').addEventListener('click',()=>{if(confirm('เริ่มภารกิจใหม่จากด่าน 1 และสุ่มโจทย์ใหม่ใช่ไหม?'))reset()});$('mode').addEventListener('change',e=>{mode=e.target.value;$('modeChip').textContent=mode==='timed'?'⏱ โหมดจับเวลา':'♾️ โหมดไม่จับเวลา';reset()});
+
+function updateSelectedMode() {
+  document.getElementById('chosenMode').textContent =
+    'โหมดที่เลือก: ' +
+    (mode === 'timed' ? 'จับเวลา' : 'ไม่จับเวลา');
+}
+
+document.getElementById('timedMode').onclick = function() {
+  mode = 'timed';
+  updateSelectedMode();
+};
+
+document.getElementById('untimedMode').onclick = function() {
+  mode = 'untimed';
+  updateSelectedMode();
+};
+
+document.getElementById('startMission').onclick = function() {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('gameplay').classList.remove('hidden');
+
+  document.getElementById('mode').value = mode;
+  document.getElementById('modeChip').textContent =
+    mode === 'timed' ? '⏱ โหมดจับเวลา' : '♾️ โหมดไม่จับเวลา';
+
+  reset();
+  requestAnimationFrame(drawWires);
+};
+
 </script></body></html>
